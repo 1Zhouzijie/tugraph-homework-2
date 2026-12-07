@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.cache/
+tmp/
+*.zip
+output/
+results/pilot/
+.DS_Store
+TuGraph作业2完成指南.md

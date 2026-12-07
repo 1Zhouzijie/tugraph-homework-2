@@ -1,0 +1,102 @@
+{
+  "graph_sha256": "35c9991ce45b7aaa9d53d9c7bd88190fab8dff3c40538a517c88f8fccd9f4bff",
+  "authors": 23133,
+  "damping": 0.85,
+  "score_sum": 1.000000001299668,
+  "concentration": [
+    {
+      "label": "前 20 名",
+      "authors": 20,
+      "author_share": 0.0008645657718410929,
+      "score_sum": 0.010534362401813269,
+      "score_share": 0.010534362388122095,
+      "degree_sum": 2934,
+      "degree_share": 0.015700082406703838
+    },
+    {
+      "label": "前 100 名",
+      "authors": 100,
+      "author_share": 0.004322828859205464,
+      "score_sum": 0.03457781681208871,
+      "score_share": 0.034577816767149036,
+      "degree_sum": 9353,
+      "degree_share": 0.05004869487045024
+    },
+    {
+      "label": "前 1%",
+      "authors": 232,
+      "author_share": 0.010028962953356677,
+      "score_sum": 0.06334210130444262,
+      "score_share": 0.06334210122211892,
+      "degree_sum": 16857,
+      "degree_share": 0.09020323419557144
+    },
+    {
+      "label": "前 10%",
+      "authors": 2314,
+      "author_share": 0.10003025980201444,
+      "score_sum": 0.2942029305922915,
+      "score_share": 0.2942029302099254,
+      "degree_sum": 69896,
+      "degree_share": 0.3740194137351641
+    }
+  ],
+  "rank_overlap": [
+    {
+      "k": 20,
+      "overlap": 14,
+      "degree_cutoff": 111,
+      "boundary_tie": false,
+      "degree_tied_total": 1,
+      "degree_tied_selected": 1
+    },
+    {
+      "k": 100,
+      "overlap": 75,
+      "degree_cutoff": 72,
+      "boundary_tie": true,
+      "degree_tied_total": 4,
+      "degree_tied_selected": 1
+    }
+  ],
+  "same_degree": {
+    "degree": 124,
+    "group_size": 2,
+    "teleport_per_author": 6.484243288808197e-06,
+    "dangling_share_per_author": 0.0,
+    "authors": [
+      {
+        "author_id": 91392,
+        "rank": 5,
+        "pagerank": 0.0005577256670221686,
+        "neighbor_contribution": 0.0005512414401586714,
+        "mean_contribution": 4.445495485150576e-06,
+        "reconstructed": 0.0005577256834474796,
+        "top_contributor": {
+          "author_id": 6848,
+          "rank": 21527,
+          "degree": 2,
+          "pagerank": 1.4683641893498134e-05,
+          "contribution": 6.240547804736707e-06
+        }
+      },
+      {
+        "author_id": 101355,
+        "rank": 7,
+        "pagerank": 0.0005105591844767332,
+        "neighbor_contribution": 0.0005040749613207556,
+        "mean_contribution": 4.0651206558125455e-06,
+        "reconstructed": 0.0005105592046095638,
+        "top_contributor": {
+          "author_id": 57766,
+          "rank": 23064,
+          "degree": 1,
+          "pagerank": 9.98404448182555e-06,
+          "contribution": 8.486437809551716e-06
+        }
+      }
+    ]
+  },
+  "reconstruction_l1_error": 2.703014095359941e-08,
+  "reconstruction_max_error": 1.6624960436084635e-10
+}

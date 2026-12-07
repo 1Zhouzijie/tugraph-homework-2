@@ -1,0 +1,12 @@
+{
+  "nodes": 23133,
+  "arcs": 186878,
+  "undirected_edges": 93439,
+  "graph_sha256": "35c9991ce45b7aaa9d53d9c7bd88190fab8dff3c40538a517c88f8fccd9f4bff",
+  "integrity_verified": true,
+  "source": "TuGraph REST /cypher",
+  "graph_name": "condmat_hw2",
+  "isolated_nodes": 0,
+  "fetch_seconds": 12.109980624999999,
+  "import_seconds": 40.009858709
+}

@@ -1,0 +1,101 @@
+{
+  "k": 10,
+  "overall": {
+    "authors": 23133,
+    "slots": 231330,
+    "direct": 97537,
+    "two_hop": 93096,
+    "other": 40697,
+    "different_component": 12729,
+    "same_component_other": 27968,
+    "random_denominator": 535112556,
+    "random_direct": 186878,
+    "random_two_hop": 2153108,
+    "random_other": 532772570,
+    "random_different_component": 78750300,
+    "random_same_component_other": 454022270
+  },
+  "pair_groups": {
+    "mutual": {
+      "pairs": 75395,
+      "direct": 40262,
+      "two_hop": 28919,
+      "other": 6214
+    },
+    "one_sided": {
+      "pairs": 80540,
+      "direct": 17013,
+      "two_hop": 35258,
+      "other": 28269
+    }
+  },
+  "degree_groups": [
+    {
+      "degree_group": "1–2",
+      "authors": 5582,
+      "slots": 55820,
+      "direct": 8152,
+      "two_hop": 23894,
+      "other": 23774,
+      "different_component": 9558,
+      "same_component_other": 14216,
+      "random_denominator": 129122824,
+      "random_direct": 8791,
+      "random_two_hop": 90880,
+      "random_other": 129023153,
+      "random_different_component": 35191619,
+      "random_same_component_other": 93831534
+    },
+    {
+      "degree_group": "3–5",
+      "authors": 7145,
+      "slots": 71450,
+      "direct": 22673,
+      "two_hop": 36170,
+      "other": 12607,
+      "different_component": 2878,
+      "same_component_other": 9729,
+      "random_denominator": 165278140,
+      "random_direct": 27561,
+      "random_two_hop": 285132,
+      "random_other": 164965447,
+      "random_different_component": 22684607,
+      "random_same_component_other": 142280840
+    },
+    {
+      "degree_group": "6–10",
+      "authors": 5378,
+      "slots": 53780,
+      "direct": 28253,
+      "two_hop": 22428,
+      "other": 3099,
+      "different_component": 288,
+      "same_component_other": 2811,
+      "random_denominator": 124403896,
+      "random_direct": 40831,
+      "random_two_hop": 438217,
+      "random_other": 123924848,
+      "random_different_component": 11483626,
+      "random_same_component_other": 112441222
+    },
+    {
+      "degree_group": "11+",
+      "authors": 5028,
+      "slots": 50280,
+      "direct": 38459,
+      "two_hop": 10604,
+      "other": 1217,
+      "different_component": 5,
+      "same_component_other": 1212,
+      "random_denominator": 116307696,
+      "random_direct": 109695,
+      "random_two_hop": 1338879,
+      "random_other": 114859122,
+      "random_different_component": 9390448,
+      "random_same_component_other": 105468674
+    }
+  ],
+  "q": 1,
+  "graph_sha256": "35c9991ce45b7aaa9d53d9c7bd88190fab8dff3c40538a517c88f8fccd9f4bff",
+  "embeddings_sha256": "f3159ba1ec3353d25593c72ae030996746947c64ea4491d0af776f37398724b3"
+}

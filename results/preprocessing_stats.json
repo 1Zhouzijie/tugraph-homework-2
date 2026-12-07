@@ -1,0 +1,14 @@
+{
+  "source": "https://snap.stanford.edu/data/ca-CondMat.txt.gz",
+  "source_page": "https://snap.stanford.edu/data/ca-CondMat.html",
+  "sha256": "11b47db52441ce0140f2ec54999345459fecbc52ff6f9fe3956dc3cad9835872",
+  "compressed_bytes": 727502,
+  "raw_rows": 186936,
+  "raw_unique_directed_pairs": 186936,
+  "self_loops": 58,
+  "nodes": 23133,
+  "undirected_edges": 93439,
+  "arcs": 186878,
+  "graph_sha256": "35c9991ce45b7aaa9d53d9c7bd88190fab8dff3c40538a517c88f8fccd9f4bff",
+  "checked_at": "2026-12-03T03:25:41.207350+00:00"
+}

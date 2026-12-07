@@ -1,0 +1,12 @@
+{
+  "graph": "condmat_hw2",
+  "nodes": 23133,
+  "embedding_dimensions": 32,
+  "fields": [
+    "pagerank",
+    "pr_rank",
+    "embedding"
+  ],
+  "verified": true,
+  "method": "full REST readback compared by author_id, rank, score and every vector element"
+}

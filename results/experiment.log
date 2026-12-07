@@ -1,0 +1,65 @@
+urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+PageRank完成：迭代80轮，converged=True，用时0.093s
+Node2Vec开始 q_1_0
+q_1_0 {"stage": "training", "epoch": 1, "epochs": 5, "completed_walks": 12288, "total_walks": 46266, "positive_pairs": 909312}
+q_1_0 {"stage": "training", "epoch": 1, "epochs": 5, "completed_walks": 25600, "total_walks": 46266, "positive_pairs": 1894400}
+q_1_0 {"stage": "training", "epoch": 1, "epochs": 5, "completed_walks": 38912, "total_walks": 46266, "positive_pairs": 2879488}
+q_1_0 {"stage": "training", "epoch": 2, "epochs": 5, "completed_walks": 6144, "total_walks": 46266, "positive_pairs": 454656}
+q_1_0 {"stage": "training", "epoch": 2, "epochs": 5, "completed_walks": 19456, "total_walks": 46266, "positive_pairs": 1439744}
+q_1_0 {"stage": "training", "epoch": 2, "epochs": 5, "completed_walks": 32768, "total_walks": 46266, "positive_pairs": 2424832}
+q_1_0 {"stage": "training", "epoch": 2, "epochs": 5, "completed_walks": 46080, "total_walks": 46266, "positive_pairs": 3409920}
+q_1_0 {"stage": "training", "epoch": 3, "epochs": 5, "completed_walks": 13312, "total_walks": 46266, "positive_pairs": 985088}
+q_1_0 {"stage": "training", "epoch": 3, "epochs": 5, "completed_walks": 26624, "total_walks": 46266, "positive_pairs": 1970176}
+q_1_0 {"stage": "training", "epoch": 3, "epochs": 5, "completed_walks": 39936, "total_walks": 46266, "positive_pairs": 2955264}
+q_1_0 {"stage": "training", "epoch": 4, "epochs": 5, "completed_walks": 7168, "total_walks": 46266, "positive_pairs": 530432}
+q_1_0 {"stage": "training", "epoch": 4, "epochs": 5, "completed_walks": 20480, "total_walks": 46266, "positive_pairs": 1515520}
+q_1_0 {"stage": "training", "epoch": 4, "epochs": 5, "completed_walks": 33792, "total_walks": 46266, "positive_pairs": 2500608}
+q_1_0 {"stage": "training", "epoch": 5, "epochs": 5, "completed_walks": 1024, "total_walks": 46266, "positive_pairs": 75776}
+q_1_0 {"stage": "training", "epoch": 5, "epochs": 5, "completed_walks": 14336, "total_walks": 46266, "positive_pairs": 1060864}
+q_1_0 {"stage": "training", "epoch": 5, "epochs": 5, "completed_walks": 27648, "total_walks": 46266, "positive_pairs": 2045952}
+q_1_0 {"stage": "training", "epoch": 5, "epochs": 5, "completed_walks": 40960, "total_walks": 46266, "positive_pairs": 3031040}
+q_1_0 {"stage": "complete", "coverage": {"total_nodes": 23133, "start_nodes": 23133, "visited_nodes": 23133, "visited_fraction": 1.0, "positive_trained_nodes": 23133, "positive_trained_fraction": 1.0, "untrained_indices": []}, "elapsed_seconds": 214.579365}
+Node2Vec开始 q_0_5
+q_0_5 {"stage": "sampling", "completed_walks": 1024, "total_walks": 46266}
+q_0_5 {"stage": "training", "epoch": 1, "epochs": 5, "completed_walks": 5120, "total_walks": 46266, "positive_pairs": 378880}
+q_0_5 {"stage": "training", "epoch": 1, "epochs": 5, "completed_walks": 18432, "total_walks": 46266, "positive_pairs": 1363968}
+q_0_5 {"stage": "training", "epoch": 1, "epochs": 5, "completed_walks": 31744, "total_walks": 46266, "positive_pairs": 2349056}
+q_0_5 {"stage": "training", "epoch": 1, "epochs": 5, "completed_walks": 45056, "total_walks": 46266, "positive_pairs": 3334144}
+q_0_5 {"stage": "training", "epoch": 2, "epochs": 5, "completed_walks": 12288, "total_walks": 46266, "positive_pairs": 909312}
+q_0_5 {"stage": "training", "epoch": 2, "epochs": 5, "completed_walks": 25600, "total_walks": 46266, "positive_pairs": 1894400}
+q_0_5 {"stage": "training", "epoch": 2, "epochs": 5, "completed_walks": 38912, "total_walks": 46266, "positive_pairs": 2879488}
+q_0_5 {"stage": "training", "epoch": 3, "epochs": 5, "completed_walks": 6144, "total_walks": 46266, "positive_pairs": 454656}
+q_0_5 {"stage": "training", "epoch": 3, "epochs": 5, "completed_walks": 19456, "total_walks": 46266, "positive_pairs": 1439744}
+q_0_5 {"stage": "training", "epoch": 3, "epochs": 5, "completed_walks": 32768, "total_walks": 46266, "positive_pairs": 2424832}
+q_0_5 {"stage": "training", "epoch": 3, "epochs": 5, "completed_walks": 46080, "total_walks": 46266, "positive_pairs": 3409920}
+q_0_5 {"stage": "training", "epoch": 4, "epochs": 5, "completed_walks": 13312, "total_walks": 46266, "positive_pairs": 985088}
+q_0_5 {"stage": "training", "epoch": 4, "epochs": 5, "completed_walks": 26624, "total_walks": 46266, "positive_pairs": 1970176}
+q_0_5 {"stage": "training", "epoch": 4, "epochs": 5, "completed_walks": 39936, "total_walks": 46266, "positive_pairs": 2955264}
+q_0_5 {"stage": "training", "epoch": 5, "epochs": 5, "completed_walks": 7168, "total_walks": 46266, "positive_pairs": 530432}
+q_0_5 {"stage": "training", "epoch": 5, "epochs": 5, "completed_walks": 20480, "total_walks": 46266, "positive_pairs": 1515520}
+q_0_5 {"stage": "training", "epoch": 5, "epochs": 5, "completed_walks": 32768, "total_walks": 46266, "positive_pairs": 2424832}
+q_0_5 {"stage": "training", "epoch": 5, "epochs": 5, "completed_walks": 44032, "total_walks": 46266, "positive_pairs": 3258368}
+q_0_5 {"stage": "complete", "coverage": {"total_nodes": 23133, "start_nodes": 23133, "visited_nodes": 23133, "visited_fraction": 1.0, "positive_trained_nodes": 23133, "positive_trained_fraction": 1.0, "untrained_indices": []}, "elapsed_seconds": 223.59561629200002}
+Node2Vec开始 q_2_0
+q_2_0 {"stage": "sampling", "completed_walks": 1024, "total_walks": 46266}
+q_2_0 {"stage": "training", "epoch": 1, "epochs": 5, "completed_walks": 4096, "total_walks": 46266, "positive_pairs": 303104}
+q_2_0 {"stage": "training", "epoch": 1, "epochs": 5, "completed_walks": 17408, "total_walks": 46266, "positive_pairs": 1288192}
+q_2_0 {"stage": "training", "epoch": 1, "epochs": 5, "completed_walks": 30720, "total_walks": 46266, "positive_pairs": 2273280}
+q_2_0 {"stage": "training", "epoch": 1, "epochs": 5, "completed_walks": 44032, "total_walks": 46266, "positive_pairs": 3258368}
+q_2_0 {"stage": "training", "epoch": 2, "epochs": 5, "completed_walks": 11264, "total_walks": 46266, "positive_pairs": 833536}
+q_2_0 {"stage": "training", "epoch": 2, "epochs": 5, "completed_walks": 24576, "total_walks": 46266, "positive_pairs": 1818624}
+q_2_0 {"stage": "training", "epoch": 2, "epochs": 5, "completed_walks": 37888, "total_walks": 46266, "positive_pairs": 2803712}
+q_2_0 {"stage": "training", "epoch": 3, "epochs": 5, "completed_walks": 5120, "total_walks": 46266, "positive_pairs": 378880}
+q_2_0 {"stage": "training", "epoch": 3, "epochs": 5, "completed_walks": 18432, "total_walks": 46266, "positive_pairs": 1363968}
+q_2_0 {"stage": "training", "epoch": 3, "epochs": 5, "completed_walks": 31744, "total_walks": 46266, "positive_pairs": 2349056}
+q_2_0 {"stage": "training", "epoch": 3, "epochs": 5, "completed_walks": 45056, "total_walks": 46266, "positive_pairs": 3334144}
+q_2_0 {"stage": "training", "epoch": 4, "epochs": 5, "completed_walks": 12288, "total_walks": 46266, "positive_pairs": 909312}
+q_2_0 {"stage": "training", "epoch": 4, "epochs": 5, "completed_walks": 25600, "total_walks": 46266, "positive_pairs": 1894400}
+q_2_0 {"stage": "training", "epoch": 4, "epochs": 5, "completed_walks": 38912, "total_walks": 46266, "positive_pairs": 2879488}
+q_2_0 {"stage": "training", "epoch": 5, "epochs": 5, "completed_walks": 6144, "total_walks": 46266, "positive_pairs": 454656}
+q_2_0 {"stage": "training", "epoch": 5, "epochs": 5, "completed_walks": 19456, "total_walks": 46266, "positive_pairs": 1439744}
+q_2_0 {"stage": "training", "epoch": 5, "epochs": 5, "completed_walks": 32768, "total_walks": 46266, "positive_pairs": 2424832}
+q_2_0 {"stage": "training", "epoch": 5, "epochs": 5, "completed_walks": 46080, "total_walks": 46266, "positive_pairs": 3409920}
+q_2_0 {"stage": "complete", "coverage": {"total_nodes": 23133, "start_nodes": 23133, "visited_nodes": 23133, "visited_fraction": 1.0, "positive_trained_nodes": 23133, "positive_trained_fraction": 1.0, "untrained_indices": []}, "elapsed_seconds": 221.270521708}
+实验和图表生成完毕

@@ -1,0 +1,100 @@
+{
+  "params": {
+    "dimensions": 32,
+    "walk_length": 20,
+    "num_walks": 2,
+    "window": 2,
+    "negative_samples": 2,
+    "epochs": 5,
+    "p": 1.0,
+    "learning_rate": 0.05,
+    "seed": 42,
+    "q": 0.5
+  },
+  "metrics": {
+    "history": [
+      {
+        "epoch": 1,
+        "learning_rate": 0.05,
+        "mean_loss": 0.6823131863868771,
+        "positive_pairs": 3423684,
+        "negative_samples": 6847368,
+        "binary_samples": 10271052,
+        "epoch_elapsed_seconds": 42.310020209000015,
+        "elapsed_seconds": 50.074672375000006
+      },
+      {
+        "epoch": 2,
+        "learning_rate": 0.04000000000000001,
+        "mean_loss": 0.4027664003104486,
+        "positive_pairs": 3423684,
+        "negative_samples": 6847368,
+        "binary_samples": 10271052,
+        "epoch_elapsed_seconds": 42.554801457999986,
+        "elapsed_seconds": 92.62947491700001
+      },
+      {
+        "epoch": 3,
+        "learning_rate": 0.03,
+        "mean_loss": 0.16374547736530068,
+        "positive_pairs": 3423684,
+        "negative_samples": 6847368,
+        "binary_samples": 10271052,
+        "epoch_elapsed_seconds": 42.49671441700002,
+        "elapsed_seconds": 135.126190417
+      },
+      {
+        "epoch": 4,
+        "learning_rate": 0.020000000000000004,
+        "mean_loss": 0.11561624351289605,
+        "positive_pairs": 3423684,
+        "negative_samples": 6847368,
+        "binary_samples": 10271052,
+        "epoch_elapsed_seconds": 42.33689891700004,
+        "elapsed_seconds": 177.46309145799998
+      },
+      {
+        "epoch": 5,
+        "learning_rate": 0.009999999999999998,
+        "mean_loss": 0.10030663429686448,
+        "positive_pairs": 3423684,
+        "negative_samples": 6847368,
+        "binary_samples": 10271052,
+        "epoch_elapsed_seconds": 46.13237833300002,
+        "elapsed_seconds": 223.595471
+      }
+    ],
+    "coverage": {
+      "total_nodes": 23133,
+      "start_nodes": 23133,
+      "visited_nodes": 23133,
+      "visited_fraction": 1.0,
+      "positive_trained_nodes": 23133,
+      "positive_trained_fraction": 1.0,
+      "untrained_indices": []
+    },
+    "elapsed_seconds": 223.59561629200002,
+    "sampling_seconds": 7.7644730000000095,
+    "walk_count": 46266,
+    "walk_positions": 925320,
+    "corpus_bytes": 3886344,
+    "negative_distribution": "walk_frequency^0.75 conditioned on not positive context",
+    "optimizer": "SGD per positive pair and its negative samples; manual gradients",
+    "window_type": "fixed",
+    "seed": 42,
+    "stopping_reason": "epochs_completed",
+    "parameters": {
+      "dimensions": 32,
+      "walk_length": 20,
+      "num_walks": 2,
+      "window": 2,
+      "negative_samples": 2,
+      "epochs": 5,
+      "p": 1.0,
+      "q": 0.5,
+      "learning_rate": 0.05
+    }
+  },
+  "graph_sha256": "35c9991ce45b7aaa9d53d9c7bd88190fab8dff3c40538a517c88f8fccd9f4bff",
+  "algorithm_sha256": "8699b903660ff38ce5fc1f273ed3674c47011fa57b218d6e3d61fa4df6a7fac5"
+}

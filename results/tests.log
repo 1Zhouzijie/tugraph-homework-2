@@ -1,0 +1,25 @@
+test_negative_sampling_conditional_distribution (test_algorithms.Node2VecTests) ... ok
+test_no_false_training_for_no_context (test_algorithms.Node2VecTests) ... ok
+test_parameters_and_asymmetric_input (test_algorithms.Node2VecTests) ... ok
+test_sgns_gradient_with_duplicate_negative (test_algorithms.Node2VecTests) ... ok
+test_training_coverage_reproducibility_and_callbacks (test_algorithms.Node2VecTests) ... ok
+test_transition_probabilities (test_algorithms.Node2VecTests) ... ok
+test_zero_negatives (test_algorithms.Node2VecTests) ... ok
+test_chain_and_isolated (test_algorithms.PageRankTests) ... ok
+test_dangling_and_limit (test_algorithms.PageRankTests) ... ok
+test_parameters (test_algorithms.PageRankTests) ... ok
+test_triangle (test_algorithms.PageRankTests) ... ok
+test_exclusions_zero_and_tie_order (test_algorithms.SimilarityTests) ... ok
+test_matches_scalar_cosine_without_blas (test_algorithms.SimilarityTests) ... ok
+test_hash_ignores_order_but_preserves_duplicate_edges (test_data_pipeline.GraphIntegrityTests) ... ok
+test_changed_vector_prevents_verified_result (test_data_pipeline.WritebackTests) ... ok
+test_complete_readback_includes_second_page (test_data_pipeline.WritebackTests) ... ok
+test_complete_readback_matches_by_id_and_rank (test_data_pipeline.WritebackTests) ... ok
+test_missing_author_prevents_verified_result (test_data_pipeline.WritebackTests) ... ok
+test_nonfinite_readback_score_prevents_verified_result (test_data_pipeline.WritebackTests) ... ok
+test_rejects_foreign_graph_before_schema_or_result_write (test_data_pipeline.WritebackTests) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.033s
+
+OK

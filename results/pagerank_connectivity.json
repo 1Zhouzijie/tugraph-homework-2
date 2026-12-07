@@ -1,0 +1,169 @@
+{
+  "authors": 23133,
+  "original_components": 567,
+  "original_largest": 21363,
+  "random_trials": 100,
+  "seed": 20261205,
+  "scenarios": [
+    {
+      "removed": 20,
+      "pagerank": {
+        "one_hop_reach": 2156,
+        "internal_edges": 29,
+        "external_edges": 2876,
+        "largest_remaining": 21267,
+        "removed_from_original_largest": 20,
+        "separated_survivors": 76
+      },
+      "degree": {
+        "one_hop_reach": 1984,
+        "internal_edges": 49,
+        "external_edges": 2991,
+        "largest_remaining": 21299,
+        "removed_from_original_largest": 20,
+        "separated_survivors": 44
+      },
+      "random_mean": {
+        "one_hop_reach": 152.54,
+        "internal_edges": 0.04,
+        "external_edges": 153.81,
+        "largest_remaining": 21340.85,
+        "removed_from_original_largest": 18.52,
+        "separated_survivors": 3.63
+      },
+      "random_range": {
+        "one_hop_reach": [
+          84,
+          256
+        ],
+        "internal_edges": [
+          0,
+          1
+        ],
+        "external_edges": [
+          84,
+          264
+        ],
+        "largest_remaining": [
+          21320,
+          21347
+        ],
+        "removed_from_original_largest": [
+          14,
+          20
+        ],
+        "separated_survivors": [
+          0,
+          23
+        ]
+      }
+    },
+    {
+      "removed": 100,
+      "pagerank": {
+        "one_hop_reach": 5022,
+        "internal_edges": 335,
+        "external_edges": 8683,
+        "largest_remaining": 21053,
+        "removed_from_original_largest": 100,
+        "separated_survivors": 210
+      },
+      "degree": {
+        "one_hop_reach": 4435,
+        "internal_edges": 486,
+        "external_edges": 8930,
+        "largest_remaining": 21119,
+        "removed_from_original_largest": 100,
+        "separated_survivors": 144
+      },
+      "random_mean": {
+        "one_hop_reach": 769.54,
+        "internal_edges": 1.6,
+        "external_edges": 803.34,
+        "largest_remaining": 21250.32,
+        "removed_from_original_largest": 92.5,
+        "separated_survivors": 20.18
+      },
+      "random_range": {
+        "one_hop_reach": [
+          559,
+          1005
+        ],
+        "internal_edges": [
+          0,
+          6
+        ],
+        "external_edges": [
+          571,
+          1065
+        ],
+        "largest_remaining": [
+          21222,
+          21269
+        ],
+        "removed_from_original_largest": [
+          85,
+          98
+        ],
+        "separated_survivors": [
+          3,
+          47
+        ]
+      }
+    },
+    {
+      "removed": 232,
+      "pagerank": {
+        "one_hop_reach": 7321,
+        "internal_edges": 1026,
+        "external_edges": 14805,
+        "largest_remaining": 20745,
+        "removed_from_original_largest": 232,
+        "separated_survivors": 386
+      },
+      "degree": {
+        "one_hop_reach": 6561,
+        "internal_edges": 1429,
+        "external_edges": 14758,
+        "largest_remaining": 20888,
+        "removed_from_original_largest": 232,
+        "separated_survivors": 243
+      },
+      "random_mean": {
+        "one_hop_reach": 1675.1,
+        "internal_edges": 9.19,
+        "external_edges": 1840.58,
+        "largest_remaining": 21100.44,
+        "removed_from_original_largest": 214.19,
+        "separated_survivors": 48.37
+      },
+      "random_range": {
+        "one_hop_reach": [
+          1350,
+          2044
+        ],
+        "internal_edges": [
+          2,
+          22
+        ],
+        "external_edges": [
+          1453,
+          2367
+        ],
+        "largest_remaining": [
+          21053,
+          21136
+        ],
+        "removed_from_original_largest": [
+          204,
+          224
+        ],
+        "separated_survivors": [
+          19,
+          88
+        ]
+      }
+    }
+  ],
+  "graph_sha256": "35c9991ce45b7aaa9d53d9c7bd88190fab8dff3c40538a517c88f8fccd9f4bff"
+}

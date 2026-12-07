@@ -1,0 +1,56 @@
+{
+  "graph_sha256": "35c9991ce45b7aaa9d53d9c7bd88190fab8dff3c40538a517c88f8fccd9f4bff",
+  "train_graph_sha256": "5318b5ce348522d9b2d5707fa6f0bfd6a1c0cd4d47ca35a52b4c11d378ff54e3",
+  "algorithms_sha256": "8699b903660ff38ce5fc1f273ed3674c47011fa57b218d6e3d61fa4df6a7fac5",
+  "split_seed": 20261205,
+  "evaluation_seed": 1242,
+  "params": {
+    "dimensions": 32,
+    "walk_length": 20,
+    "num_walks": 2,
+    "window": 2,
+    "negative_samples": 2,
+    "epochs": 5,
+    "p": 1.0,
+    "learning_rate": 0.05,
+    "seed": 42,
+    "q": 1.0
+  },
+  "authors": 23133,
+  "original_edges": 93439,
+  "train_edges": 84096,
+  "hidden_edges": 9343,
+  "training_walks": 46266,
+  "training_seconds": 214.304021917,
+  "positive_trained_nodes": 23133,
+  "negative_candidates_per_edge": 99,
+  "negative_pool": "同一训练连通分量内，原图中未与查询作者合作过的其他作者；不重复抽样",
+  "scoring": "每条测试边与 99 个候选非边逐一比较，胜计 1 分，同分计 0.5 分；均匀随机的期望为 0.5",
+  "skipped": {
+    "different_component": 24,
+    "insufficient_nonneighbors": 190
+  },
+  "scores": {
+    "all": {
+      "test_edges": 9129,
+      "comparisons": 903771,
+      "node2vec_win_rate": 0.9804220316872433,
+      "common_neighbors_win_rate": 0.9814648843567709,
+      "random_expected_win_rate": 0.5
+    },
+    "shared_collaborator": {
+      "test_edges": 8808,
+      "comparisons": 871992,
+      "node2vec_win_rate": 0.9893336177396257,
+      "common_neighbors_win_rate": 0.9991421939650859,
+      "random_expected_win_rate": 0.5
+    },
+    "no_shared_collaborator": {
+      "test_edges": 321,
+      "comparisons": 31779,
+      "node2vec_win_rate": 0.7358947732779499,
+      "common_neighbors_win_rate": 0.49641272538468845,
+      "random_expected_win_rate": 0.5
+    }
+  }
+}

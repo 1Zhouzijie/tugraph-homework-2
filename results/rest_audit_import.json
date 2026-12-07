@@ -1,0 +1,198 @@
+[
+  {
+    "step": "graphs_before",
+    "query": "CALL dbms.graph.listGraphs()",
+    "result": {
+      "elapsed": 0.0005562305450439453,
+      "header": [
+        {
+          "name": "graph_name",
+          "type": 0
+        },
+        {
+          "name": "configuration",
+          "type": 0
+        }
+      ],
+      "result": [
+        [
+          "default",
+          "{\"description\":\"\",\"max_size_GB\":4096}"
+        ],
+        [
+          "作业1",
+          "{\"description\":\"自行定义点边模型和数据导入。\",\"max_size_GB\":1024}"
+        ]
+      ],
+      "size": 2
+    },
+    "client_seconds": 0.0027935830000000994
+  },
+  {
+    "step": "create_graph",
+    "query": "CALL dbms.graph.createGraph('condmat_hw2', 'ca-CondMat homework 2 REST experiment', 2)",
+    "result": {
+      "elapsed": 0.007011890411376953,
+      "header": [
+        {
+          "name": "",
+          "type": 0
+        }
+      ],
+      "result": [],
+      "size": 0
+    },
+    "client_seconds": 0.01253045900000016
+  },
+  {
+    "step": "create_author",
+    "query": "CALL db.createLabel('vertex','Author','author_id',['author_id','int64',false],['pagerank','double',true],['pr_rank','int64',true],['embedding','string',true])",
+    "result": {
+      "elapsed": 0.003944873809814453,
+      "header": [],
+      "result": [],
+      "size": 0
+    },
+    "client_seconds": 0.007631125000000072
+  },
+  {
+    "step": "create_coauthor",
+    "query": "CALL db.createLabel('edge','COAUTHOR','[[\"Author\",\"Author\"]]')",
+    "result": {
+      "elapsed": 0.0014553070068359375,
+      "header": [],
+      "result": [],
+      "size": 0
+    },
+    "client_seconds": 0.0025547919999999724
+  },
+  {
+    "step": "author_schema",
+    "query": "CALL db.getLabelSchema('vertex','Author')",
+    "result": {
+      "elapsed": 0.0004458427429199219,
+      "header": [
+        {
+          "name": "name",
+          "type": 0
+        },
+        {
+          "name": "type",
+          "type": 0
+        },
+        {
+          "name": "optional",
+          "type": 0
+        }
+      ],
+      "result": [
+        [
+          "author_id",
+          "INT64",
+          false
+        ],
+        [
+          "pagerank",
+          "DOUBLE",
+          true
+        ],
+        [
+          "pr_rank",
+          "INT64",
+          true
+        ],
+        [
+          "embedding",
+          "STRING",
+          true
+        ]
+      ],
+      "size": 4
+    },
+    "client_seconds": 0.0015820420000001167
+  },
+  {
+    "step": "edge_schema",
+    "query": "CALL db.getLabelSchema('edge','COAUTHOR')",
+    "result": {
+      "elapsed": 0.0002269744873046875,
+      "header": [
+        {
+          "name": "name",
+          "type": 0
+        },
+        {
+          "name": "type",
+          "type": 0
+        },
+        {
+          "name": "optional",
+          "type": 0
+        }
+      ],
+      "result": [],
+      "size": 0
+    },
+    "client_seconds": 0.001305375000000053
+  },
+  {
+    "step": "author_count",
+    "query": "MATCH (a:Author) RETURN count(a)",
+    "result": {
+      "elapsed": 0.03943133354187012,
+      "header": [
+        {
+          "name": "count(a)",
+          "type": 0
+        }
+      ],
+      "result": [
+        [
+          23133
+        ]
+      ],
+      "size": 1
+    },
+    "client_seconds": 0.046705584000001465
+  },
+  {
+    "step": "stored_edge_count",
+    "query": "MATCH (:Author)-[r:COAUTHOR]->(:Author) RETURN count(r)",
+    "result": {
+      "elapsed": 0.27832937240600586,
+      "header": [
+        {
+          "name": "count(r)",
+          "type": 0
+        }
+      ],
+      "result": [
+        [
+          186878
+        ]
+      ],
+      "size": 1
+    },
+    "client_seconds": 0.2808626250000046
+  },
+  {
+    "step": "self_loops",
+    "query": "MATCH (a:Author)-[r:COAUTHOR]->(b:Author) WHERE a.author_id=b.author_id RETURN count(r)",
+    "result": {
+      "elapsed": 0.19020462036132812,
+      "header": [
+        {
+          "name": "count(r)",
+          "type": 0
+        }
+      ],
+      "result": [
+        [
+          0
+        ]
+      ],
+      "size": 1
+    },
+    "client_seconds": 0.1933061669999958
+  }
+]

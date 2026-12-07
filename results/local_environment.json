@@ -1,0 +1,11 @@
+{
+  "python": "3.9.6 (default, Mar  6 2026, 16:22:43) \n[Clang 21.0.0 (clang-2100.0.123.102)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.0.2",
+    "requests": "2.32.5",
+    "matplotlib": "3.9.4",
+    "urllib3": "2.6.3",
+    "pandas": "2.3.3"
+  }
+}

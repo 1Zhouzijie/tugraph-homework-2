@@ -1,0 +1,207 @@
+[
+  {
+    "step": "author_count",
+    "query": "MATCH (a:Author) RETURN count(a)",
+    "result": {
+      "elapsed": 0.011947154998779297,
+      "header": [
+        {
+          "name": "count(a)",
+          "type": 0
+        }
+      ],
+      "result": [
+        [
+          23133
+        ]
+      ],
+      "size": 1
+    },
+    "client_seconds": 0.01625491699999948
+  },
+  {
+    "step": "stored_edge_count",
+    "query": "MATCH (:Author)-[r:COAUTHOR]->(:Author) RETURN count(r)",
+    "result": {
+      "elapsed": 0.3079338073730469,
+      "header": [
+        {
+          "name": "count(r)",
+          "type": 0
+        }
+      ],
+      "result": [
+        [
+          186878
+        ]
+      ],
+      "size": 1
+    },
+    "client_seconds": 0.3096649169999992
+  },
+  {
+    "step": "self_loops",
+    "query": "MATCH (a:Author)-[r:COAUTHOR]->(b:Author) WHERE a.author_id=b.author_id RETURN count(r)",
+    "result": {
+      "elapsed": 0.22081518173217773,
+      "header": [
+        {
+          "name": "count(r)",
+          "type": 0
+        }
+      ],
+      "result": [
+        [
+          0
+        ]
+      ],
+      "size": 1
+    },
+    "client_seconds": 0.2224477500000006
+  },
+  {
+    "step": "pagerank_writeback_top20",
+    "query": "MATCH (a:Author) RETURN a.author_id,a.pagerank,a.pr_rank ORDER BY a.pr_rank LIMIT 20",
+    "result": {
+      "elapsed": 0.013459920883178711,
+      "header": [
+        {
+          "name": "a.author_id",
+          "type": 0
+        },
+        {
+          "name": "a.pagerank",
+          "type": 0
+        },
+        {
+          "name": "a.pr_rank",
+          "type": 0
+        }
+      ],
+      "result": [
+        [
+          73647,
+          0.0011023991974070668,
+          1
+        ],
+        [
+          52658,
+          0.00079633534187451,
+          2
+        ],
+        [
+          78667,
+          0.0005996298277750611,
+          3
+        ],
+        [
+          101425,
+          0.0005694174906238914,
+          4
+        ],
+        [
+          91392,
+          0.0005577256670221686,
+          5
+        ],
+        [
+          46269,
+          0.0005130174104124308,
+          6
+        ],
+        [
+          101355,
+          0.0005105591844767332,
+          7
+        ],
+        [
+          22757,
+          0.0005097501561976969,
+          8
+        ],
+        [
+          97632,
+          0.0005043185665272176,
+          9
+        ],
+        [
+          46016,
+          0.00047812520642764866,
+          10
+        ],
+        [
+          22987,
+          0.00047417316818609834,
+          11
+        ],
+        [
+          84209,
+          0.0004723574675153941,
+          12
+        ],
+        [
+          97788,
+          0.0004677476827055216,
+          13
+        ],
+        [
+          9991,
+          0.0004473435983527452,
+          14
+        ],
+        [
+          101191,
+          0.00044375527068041265,
+          15
+        ],
+        [
+          45942,
+          0.000439050403656438,
+          16
+        ],
+        [
+          15439,
+          0.00042954180389642715,
+          17
+        ],
+        [
+          26075,
+          0.00042291858699172735,
+          18
+        ],
+        [
+          56672,
+          0.00040053389966487885,
+          19
+        ],
+        [
+          8536,
+          0.0003956624714192003,
+          20
+        ]
+      ],
+      "size": 20
+    },
+    "client_seconds": 0.015325832999998568
+  },
+  {
+    "step": "embedding_writeback_count",
+    "query": "MATCH (a:Author) WHERE a.embedding IS NOT NULL RETURN count(a)",
+    "result": {
+      "elapsed": 0.04194927215576172,
+      "header": [
+        {
+          "name": "count(a)",
+          "type": 0
+        }
+      ],
+      "result": [
+        [
+          23133
+        ]
+      ],
+      "size": 1
+    },
+    "client_seconds": 0.043702458999998584
+  }
+]
