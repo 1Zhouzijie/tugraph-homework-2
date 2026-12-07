@@ -12,6 +12,7 @@ import json
 import math
 import re
 import tokenize
+from itertools import zip_longest
 from pathlib import Path
 
 TITLE = "基于 TuGraph 的科研合作网络分析"
@@ -80,10 +81,6 @@ def pct(value):
     return "未记录" if value is None else "{:.2%}".format(float(value))
 
 
-def metric(metrics, *keys, digits=6):
-    return number(first(metrics, *keys), digits)
-
-
 def series(history, y_keys):
     result = []
     if isinstance(history, dict):
@@ -112,9 +109,17 @@ def heading(blocks, text, level=1):
     add(blocks, "heading", text=text, level=level)
 
 
-def table(blocks, headers, rows, widths=None):
+def table(blocks, headers, rows, *, align="left"):
+    alignment = [align] * len(headers) if isinstance(align, str) else list(align)
+    if len(alignment) != len(headers):
+        raise ValueError("表格列数与对齐设置不一致")
     add(blocks, "table", headers=headers,
-        rows=[[number(cell) for cell in row] for row in rows], widths=widths)
+        rows=[[number(cell) for cell in row] for row in rows], align=alignment)
+
+
+def paired_table(blocks, headers, left, right, *, align=("left", "right", "left", "right")):
+    pairs = zip_longest(left, right, fillvalue=("", ""))
+    table(blocks, headers, [(*a, *b) for a, b in pairs], align=align)
 
 
 def figure_if_present(blocks, root, filename, caption):
@@ -193,10 +198,10 @@ def add_pagerank_scores(blocks, result):
     paragraph(blocks, "把全网作者的 PageRank 相加，总和约为 1。将排名前列作者的分数相加，"
               "就能看出按第 3 节的规则长期随机游走时，有多少比例的停留会落在这些作者身上。")
     groups = result["concentration"]
-    table(blocks, ["PageRank 排名范围", "作者数", "占全网人数", "占全网 PageRank"], [
+    table(blocks, ["范围", "人数", "人数占比", "分数占比"], [
         (row["label"], row["authors"], pct(row["author_share"]), pct(row["score_share"]))
         for row in groups
-    ])
+    ], align=("left", "right", "right", "right"))
     top_percent = next(row for row in groups if row["label"] == "前 1%")
     top_tenth = next(row for row in groups if row["label"] == "前 10%")
     paragraph(blocks, f"排名前 1% 的 {number(top_percent['authors'])} 位作者占总分的 {pct(top_percent['score_share'])}。"
@@ -211,10 +216,10 @@ def add_pagerank_network(blocks, result):
     paragraph(blocks, "假设选出一批作者，请每人将一则会议通知转给自己的直接合作者。"
               "在原图上沿合作边走一步，统计名单外能联系到的不同作者。一个人即使与多位入选作者合作，也只算一次。"
               f"对比 PageRank 排名、合作人数排名和等概率随机选人。随机组在全图不放回抽取同样人数，重复 {result['random_trials']} 次取平均。")
-    table(blocks, ["入选人数", "按 PageRank 选", "按合作人数选", "随机选择（均值）"], [
+    table(blocks, ["入选人数", "PageRank", "合作人数", "随机均值"], [
         (row["removed"], row["pagerank"]["one_hop_reach"], row["degree"]["one_hop_reach"],
          f"{row['random_mean']['one_hop_reach']:,.1f}") for row in rows
-    ])
+    ], align="right")
     paragraph(blocks, f"选 100 人时，PageRank 名单能多联系到 {number(pr['one_hop_reach'] - degree['one_hop_reach'])} 位不同作者。"
               f"合作人数名单有 {number(degree['external_edges'])} 条边通向名单外，去重后是 {number(degree['one_hop_reach'])} 人。"
               f"PageRank 名单有 {number(pr['external_edges'])} 条边通向名单外，去重后是 {number(pr['one_hop_reach'])} 人。"
@@ -225,10 +230,10 @@ def add_pagerank_network(blocks, result):
     paragraph(blocks, f"原图最大的连通分量有 {number(result['original_largest'])} 位作者，其中任意两人都能沿合作边相连。"
               "在图的副本上分别移除上一项实验各份名单中的作者及其合作边，两份排名都沿用原图的顺序。"
               "下表统计原最大分量中有多少位作者仍在图上，却已无法沿合作边到达剩下的最大一组。")
-    table(blocks, ["移除人数", "按 PageRank 移除", "按合作人数移除", "随机移除（均值）"], [
+    table(blocks, ["移除人数", "PageRank", "合作人数", "随机均值"], [
         (row["removed"], row["pagerank"]["separated_survivors"], row["degree"]["separated_survivors"],
          f"{row['random_mean']['separated_survivors']:.1f}") for row in rows
-    ])
+    ], align="right")
     paragraph(blocks, f"PageRank 前 100 名都在原最大分量内。移除这 100 位后，最大一组还有 {number(pr['largest_remaining'])} 人，"
               f"另有 {pr['separated_survivors']} 位作者分散到较小的组中。"
               f"按合作人数选出的前 100 名对应 {degree['separated_survivors']} 人，随机移除 100 人平均对应 {random_mean['separated_survivors']:.1f} 人。"
@@ -246,12 +251,12 @@ def add_neighborhood_analysis(blocks, root, result):
         "A 的名单中出现 B 算一条。如果 B 的名单中也有 A，两条分别计数。")
     paragraph(blocks, "对每条记录，先看两人是否合写过论文，再看没有直接合作的两人是否有共同合作者。"
               "作为参照，也计算了每位作者从全图其他人中等概率选人时，这三种关系各占多少。")
-    categories = [("合写过论文", "direct"), ("没有直接合作，有共同合作者", "two_hop"), ("其余作者", "other")]
-    table(blocks, ["两位作者的关系", "近邻记录数", "Node2Vec 前十占比", "随机选人的期望占比"], [
-        (name, overall[key], f"{overall[key] / overall['slots']:.2%}",
+    categories = [("直接合作", "direct"), ("相隔两步", "two_hop"), ("其余作者", "other")]
+    table(blocks, ["作者关系", "前十记录数（占比）", "随机期望占比"], [
+        (name, f"{number(overall[key])} ({overall[key] / overall['slots']:.2%})",
          f"{overall['random_' + key] / overall['random_denominator']:.3%}")
         for name, key in categories
-    ])
+    ], align=("left", "right", "right"))
     nearby = (overall["direct"] + overall["two_hop"]) / overall["slots"]
     random_nearby = (overall["random_direct"] + overall["random_two_hop"]) / overall["random_denominator"]
     paragraph(blocks, f"前十近邻中有 {nearby:.2%} 可以通过一条或两条合作边找到。随机选人时，这一比例为 {random_nearby:.3%}。"
@@ -259,28 +264,28 @@ def add_neighborhood_analysis(blocks, root, result):
               f"其余记录中，有 {number(overall['same_component_other'])} 条的两位作者至少相隔三条合作边，"
               f"另有 {number(overall['different_component'])} 条来自互不连通的作者。")
 
-    heading(blocks, "合作人数怎样影响前十名单？", level=2)
-    paragraph(blocks, "按每位作者在原图中的合作者人数分组。蓝柱的分母是组内作者数乘以 10，橙柱的分母是组内作者的合作者人数之和。"
-              "两种比例的分子相同，都把每位作者前十名单中的直接合作者人数加起来。")
+    heading(blocks, "合作者多和合作者少的作者，前十名单有什么不同？", level=2)
+    paragraph(blocks, "每位作者都有一份十人名单，列出 Node2Vec 找到的、与这位作者向量最相似的十个人。\n"
+              "下图按每位作者已有的合作者人数分为四组。蓝柱表示**十人名单里有多少是合作者**，"
+              "橙柱表示**已有合作者中有多少进了前十**。每组先把各位作者相应的人数加起来，再计算这两个比例。")
     figure_if_present(blocks, root, "neighborhood_by_degree.png", "不同合作人数下，前十名单中的合作者占比与已有合作关系覆盖率")
     low, high = result["degree_groups"][0], result["degree_groups"][-1]
     paragraph(blocks,
-        f"只有 1–2 位合作者的作者共有 {number(low['authors'])} 位。即使把合作者全部找回，每份十人名单也最多只有两位合作者。"
-        f"这一组中，已有合作者只占前十名额的 {low['direct'] / low['slots']:.1%}，"
-        f"但按作者分别统计，已有合作者中有 {low['direct'] / low['random_direct']:.1%} 进入了各自的名单。"
-        f"有 11 位及以上合作者的作者共有 {number(high['authors'])} 位，"
-        f"已有合作者占前十名额的 {high['direct'] / high['slots']:.1%}，"
-        f"按同样口径，已有合作者中只有 {high['direct'] / high['random_direct']:.1%} 进入各自的名单。")
+        f"在只有 1–2 位合作者的一组（{number(low['authors'])} 人），合作者占名单名额的 {low['direct'] / low['slots']:.1%}，"
+        f"这已经覆盖了他们已有合作者的 {low['direct'] / low['random_direct']:.1%}。"
+        f"在至少有 11 位合作者的一组（{number(high['authors'])} 人），合作者占名单名额的 {high['direct'] / high['slots']:.1%}，"
+        f"却只覆盖了他们已有合作者的 {high['direct'] / high['random_direct']:.1%}。"
+        "随着合作者人数增加，名单里已有合作者的比例上升。与此同时，每份名单都只有十个名额，能覆盖的合作者比例随之下降。")
 
     heading(blocks, "互相进入前十的作者，更常合作吗？", level=2)
     paragraph(blocks, "将所有前十名单合在一起，每对作者只计一次。如果 A 和 B 都出现在对方的前十名单中，就归入“互列前十”。"
               "如果只有 A 的名单里出现了 B，或只有 B 的名单里出现了 A，就归入“仅一方列入”。")
     mutual = result["pair_groups"]["mutual"]
     single = result["pair_groups"]["one_sided"]
-    table(blocks, ["近邻关系", "不重复作者对数", "有直接合作的对数", "直接合作占比"], [
+    table(blocks, ["近邻关系", "作者对数", "合作对数", "合作占比"], [
         (label, row["pairs"], row["direct"], f"{row['direct'] / row['pairs']:.2%}")
         for label, row in [("互列前十", mutual), ("仅一方列入", single)]
-    ])
+    ], align=("left", "right", "right", "right"))
     gap = 100 * (mutual["direct"] / mutual["pairs"] - single["direct"] / single["pairs"])
     paragraph(blocks, f"互列前十的作者对，直接合作占比高出 {gap:.2f} 个百分点。"
               "如果想从相似作者名单中找已有合作者，可以先看双方都把对方排进前十的作者对。"
@@ -289,40 +294,45 @@ def add_neighborhood_analysis(blocks, root, result):
 
 
 def add_link_recovery(blocks, result):
-    heading(blocks, "隐藏一部分合作关系后，还能认出合作者吗？", level=2)
+    heading(blocks, "隐藏合作关系后，Node2Vec 还能把真实合作者排在前面吗？", level=2)
     paragraph(blocks,
-        f"从原图的 {number(result['original_edges'])} 对合作关系中按固定种子抽出 {number(result['hidden_edges'])} 对，"
-        "同时移除每对关系的正反两条边，并为每位作者保留至少一位合作者。"
-        f"在余下的 {number(result['train_edges'])} 对关系上重新生成游走序列、训练 Node2Vec，沿用 q=1 的参数。")
+        "假设 A 和 B 合写过论文，而 A 和 C 没有合作记录。把 A 与 B 之间的合作边暂时拿掉，"
+        "只根据图中剩下的关系计算相似度，模型还能把 B 排在 C 前面吗？")
+    paragraph(blocks,
+        f"实验从 {number(result['original_edges'])} 对合作关系中随机隐藏 {number(result['hidden_edges'])} 对，"
+        f"为每位作者保留至少一位合作者，再用剩余的 {number(result['train_edges'])} 对关系重新训练 Node2Vec（q=1）。")
     scores = result["scores"]
     total = scores["all"]
     negative_count = result["negative_candidates_per_edge"]
     skipped = result["skipped"]
     paragraph(blocks,
-        f"对每条隐藏关系，随机取一端作者，将真实合作者与 {negative_count} 位对照作者逐一比较。"
-        "对照作者从同一训练连通分量中等概率抽取，互不重复，且在完整数据中与这位作者没有直接合作记录。"
-        f"有 {number(skipped['different_component'])} 对因移除边后不再连通而排除，"
-        f"另有 {number(skipped['insufficient_nonneighbors'])} 对的对照人数不足。"
-        f"最终评估 {number(total['test_edges'])} 对隐藏关系，共比较 {number(total['comparisons'])} 次。")
-    paragraph(blocks, "同一批候选作者分别按向量余弦相似度和训练图中的共同合作者人数打分。"
-              "真实合作者得分更高记 1 分，同分记半分，更低记 0 分。表中是平均得分，随机排序的期望为 50%。")
-    table(blocks, ["隐藏边两端在训练图中的关系", "测试边数", "Node2Vec", "共同合作者数", "随机排序（期望）"], [
-        (name, scores[key]["test_edges"], pct(scores[key]["node2vec_win_rate"]),
-         pct(scores[key]["common_neighbors_win_rate"]), pct(scores[key]["random_expected_win_rate"]))
-        for name, key in [("全部", "all"), ("有共同合作者", "shared_collaborator"), ("没有共同合作者", "no_shared_collaborator")]
-    ])
+        f"每次从一对隐藏关系中随机选一人作为 A，另一人就是已知的合作者 B。再随机选 {negative_count} 位对照作者，"
+        "他们在剩余的图中都能通过合作关系连到 A，且在原始数据中都没有与 A 合写过论文的记录。"
+        f"隐藏后两人不再连通的有 {number(skipped['different_component'])} 对，找不齐对照作者的有 {number(skipped['insufficient_nonneighbors'])} 对。"
+        f"余下 {number(total['test_edges'])} 对用于评估，每对做 {negative_count} 次一对一比较，共 {number(total['comparisons'])} 次。")
+    paragraph(blocks, "两种方法都要给 A 的候选人排序。Node2Vec 看候选人与 A 的向量余弦相似度，另一种方法看候选人与 A 有几位共同合作者。"
+              "每次只比较 B 和一位对照作者。B 排在前面记 1 分，并列记 0.5 分，排在后面记 0 分。"
+              "表中百分比是每次比较的平均得分。最后两列按隐藏合作边后 A 和 B 是否还有共同合作者分组。")
+    groups = [scores[key] for key in ("all", "shared_collaborator", "no_shared_collaborator")]
+    table(blocks, ["评估项", "全部", "有共同合作者", "无共同合作者"], [
+        ["合作关系（对）", *(group["test_edges"] for group in groups)],
+        ["Node2Vec", *(pct(group["node2vec_win_rate"]) for group in groups)],
+        ["共同合作者法", *(pct(group["common_neighbors_win_rate"]) for group in groups)],
+        ["随机排序期望", *(pct(group["random_expected_win_rate"]) for group in groups)],
+    ], align=("left", "right", "right", "right"))
     shared = scores["shared_collaborator"]
     separate = scores["no_shared_collaborator"]
     if shared["test_edges"] and separate["test_edges"]:
         paragraph(blocks,
-            f"按每 100 次一对一比较折算，Node2Vec 得 {100 * total['node2vec_win_rate']:.2f} 分，"
-            f"数共同合作者得 {100 * total['common_neighbors_win_rate']:.2f} 分，整体表现接近。"
-            f"在 {number(total['test_edges'])} 对可评估的合作关系中，{number(shared['test_edges'])} 对在隐藏边后仍有共同合作者。"
-            f"在这一组中，只数共同合作者就得到 {shared['common_neighbors_win_rate']:.2%} 的平均得分。"
-            f"另外 {number(separate['test_edges'])} 对在训练图中没有共同合作者，按人数打分时，真实合作者得 0 分，"
-            f"与许多对照作者并列，平均得分为 {separate['common_neighbors_win_rate']:.2%}。"
-            f"同一组里，Node2Vec 得到 {separate['node2vec_win_rate']:.2%}。两人没有共同合作者时，"
-            "用向量相似度排序，真实合作者仍更常排在对照作者前面。"
+            f"整体来看，每 100 次比较，Node2Vec 平均得 {100 * total['node2vec_win_rate']:.2f} 分，"
+            f"按共同合作者人数排序得 {100 * total['common_neighbors_win_rate']:.2f} 分。"
+            f"两种方法整体得分接近，因为样本中有 {number(shared['test_edges'])} 对在隐藏合作边后仍有共同合作者，"
+            "两种方法在这组的得分都很高。")
+        paragraph(blocks,
+            f"差别出现在没有共同合作者的 {number(separate['test_edges'])} 对。按人数排序时，B 和 A 的共同合作者数是 0，"
+            f"许多对照作者也是 0，打平只能得半分，所以平均得分为 {separate['common_neighbors_win_rate']:.2%}，接近随机排序。"
+            f"在同一组中，Node2Vec 得到 {separate['node2vec_win_rate']:.2%}。即使少了共同合作者这条线索，"
+            "向量相似度仍能让真实合作者更常排在对照作者前面。"
             "[隐藏边实验记录](results/link_recovery.json)")
 
 
@@ -360,24 +370,23 @@ def build_content(root, summary):
         "每条数据记录包含两个作者编号。两个不同编号出现在同一行，表示这两位作者至少合写过一篇论文。")
     add(blocks, "link", label="数据说明", url=data.get("source_url", SNAP))
     add(blocks, "link", label="原始数据下载", url=data.get("download_url", DOWNLOAD))
-    rows = [
-        ("原始数据行（不含注释）", first(data, "raw_rows", "raw_data_rows")),
-        ("原始节点数", first(data, "raw_nodes", "nodes", default=n)),
-        ("无向节点对（含自环）", first(data, "raw_unique_undirected_including_loops", "unique_unordered_pairs_including_loops")),
-        ("自环数", first(data, "self_loops", "self_loop_nodes", "self_loop_rows")),
-        ("清洗后无向边数", first(data, "clean_undirected_edges", default=m)),
-        ("TuGraph 有向存储边数", first(graph, "arcs", "stored_edges")),
-    ]
-    table(blocks, ["统计口径", "实测数量"], rows, [0.68, 0.32])
+    table(blocks, ["阶段", "统计项", "数量"], [
+        ("原始数据", "数据行（不含注释）", first(data, "raw_rows", "raw_data_rows")),
+        ("原始数据", "作者节点", first(data, "raw_nodes", "nodes", default=n)),
+        ("原始数据", "无向节点对（含自环）", first(data, "raw_unique_undirected_including_loops", "unique_unordered_pairs_including_loops")),
+        ("清洗", "移除的自环", first(data, "self_loops", "self_loop_nodes", "self_loop_rows")),
+        ("清洗", "无向合作边", first(data, "clean_undirected_edges", default=m)),
+        ("入库", "有向存储边", first(graph, "arcs", "stored_edges")),
+    ], align=("left", "left", "right"))
     paragraph(blocks,
         "原文件里，同一对作者通常有正反两条记录。先提取所有作者编号，去掉两端编号相同的记录，再将每对编号按从小到大排序并去重。"
         "导入 TuGraph 时，每对作者各存一条指向对方的边，这样从任一作者出发都能沿出边查到合作者。")
     figure_if_present(blocks, root, "degree_distribution.png", "图1 清洗后合作网络的度分布")
-    table(blocks, ["模型对象", "定义"], [
-        ("Author 顶点", "author_id 为原始作者编号，作为主键"),
-        ("COAUTHOR 边", "起点和终点都是 Author，同一对作者的合作关系按两个方向存储"),
-        ("编号映射", "用 author_id 将数据库中的作者与向量矩阵的行号对应起来")
-    ], [0.25, 0.75])
+    table(blocks, ["图模型", "含义"], [
+        ("顶点 `Author`", "每位作者一个顶点，以原始编号 `author_id` 为主键"),
+        ("边 `COAUTHOR`", "连接两位作者，每对合作关系按两个方向存储"),
+        ("编号映射", "`author_id` 对应作者在向量矩阵中的行号")
+    ])
     add(blocks, "image", relative_path="figures/coauthor_schema_300.png",
         caption="TuGraph 图模型：COAUTHOR 边的两端均为 Author 类型")
     paragraph(blocks, "图中的圆圈表示顶点类型 `Author`。箭头两端都是该类型，"
@@ -390,8 +399,11 @@ def build_content(root, summary):
     figure_if_present(blocks, root, "query_coauthor_graph.png", "作者 73647 与其中 8 位合作者")
 
     heading(blocks, "2 实验环境与 TuGraph 数据读写")
-    table(blocks, ["项目", "实测环境"],
-          scalar_rows(summary["environment"], skip=("system", "architecture")), [0.30, 0.70])
+    environment = scalar_rows(summary["environment"], skip=("system", "architecture"))
+    libraries = {"Python", "NumPy", "requests", "Matplotlib"}
+    software = [f"{name} {value}" for name, value in environment if name in libraries]
+    platform_details = [f"{name} · {value}" for name, value in environment if name not in libraries]
+    table(blocks, ["本地软件与版本", "运行环境"], zip_longest(software, platform_details, fillvalue=""))
     paragraph(blocks,
         "将清洗后的作者表和合作关系表导入 `{}` 子图，再通过 REST 分页读取节点和边。"
         "Python 按作者整理出边，构建邻接表。".format(graph["graph_name"]))
@@ -428,19 +440,23 @@ def build_content(root, summary):
     paragraph(blocks,
         "每轮将各作者新旧分数之差取绝对值再求和，得到 L1 差。取绝对值是因为有人的分数上升，就有人的分数下降，"
         "直接求和会相互抵消。当 L1 差小于阈值或迭代次数达到上限时，程序停止。")
-    table(blocks, ["参数", "设置"], scalar_rows(pr.get("params", {})), [0.45, 0.55])
+    params = scalar_rows(pr.get("params", {}))
+    if params:
+        headers = [label for label, _ in params]
+        values = [f"{value:g}" if isinstance(value, float) else value for _, value in params]
+        table(blocks, headers, [values], align="center")
     add_source_code(blocks, root, excerpts.get("PageRank 分数传播与收敛"))
     heading(blocks, "4 PageRank 实验结果")
     final_pr_error = first(pr_metrics, "final_error", "final_diff", "l1_error")
     if final_pr_error is None and pr_metrics.get("history"):
         final_pr_error = first(pr_metrics["history"][-1], "l1_error", "error", "diff")
-    table(blocks, ["指标", "实测结果"], [
-        ("实际迭代次数", first(pr_metrics, "iterations")),
-        ("达到收敛条件", first(pr_metrics, "converged")),
-        ("最终 L1 差", final_pr_error),
-        ("分数总和", first(pr_metrics, "score_sum", "sum_scores")),
-        ("运行时间（秒）", first(pr_metrics, "elapsed_seconds", "elapsed_sec", "duration_seconds")),
-    ], [0.60, 0.40])
+    table(blocks, ["阶段", "指标", "结果"], [
+        ("迭代", "迭代轮数", first(pr_metrics, "iterations")),
+        ("迭代", "已达到收敛条件", first(pr_metrics, "converged")),
+        ("收敛", "最终 L1 差", final_pr_error),
+        ("收敛", "分数总和", first(pr_metrics, "score_sum", "sum_scores")),
+        ("运行", "耗时（秒）", first(pr_metrics, "elapsed_seconds", "elapsed_sec", "duration_seconds")),
+    ], align=("left", "left", "right"))
     history = series(pr_metrics.get("history", []), ("error", "diff", "l1_diff", "l1_error", "residual"))
     existing_curve = figure_if_present(blocks, root, "pagerank_convergence.png", "图2 PageRank 收敛过程")
     if history and not existing_curve:
@@ -449,10 +465,18 @@ def build_content(root, summary):
     figure_if_present(blocks, root, "pagerank_top20.png", "图3 PageRank 排名前20的作者")
     top = pr.get("top20", [])
     if top:
-        table(blocks, ["排名", "作者编号", "合作度", "PageRank"], [
-            (r.get("rank", i), str(r.get("author_id")), r.get("degree"),
-             number(first(r, "score", "pagerank"), 9)) for i, r in enumerate(top, 1)
-        ], [0.12, 0.25, 0.20, 0.43])
+        headers = ["排名", "作者编号", "合作度", "PageRank"]
+        ranking = []
+        for i, author in enumerate(top, 1):
+            score = first(author, "score", "pagerank")
+            ranking.append([f"**{author.get('rank', i)}**", str(author.get("author_id")),
+                            author.get("degree"), f"{score:.9f}" if score is not None else "未记录"])
+        if len(ranking) > 10:
+            middle = (len(ranking) + 1) // 2
+            pairs = zip_longest(ranking[:middle], ranking[middle:], fillvalue=[""] * len(headers))
+            ranking = [left + right for left, right in pairs]
+            headers = headers * 2
+        table(blocks, headers, ranking, align="right")
         if "degree_score_pearson" in pr:
             paragraph(blocks, "合作人数与 PageRank 分数的 Pearson 相关系数为 {:.3f}。"
                       "作者 {} 有 {} 位合作者，在全图中排名第一。".format(
@@ -516,24 +540,33 @@ def build_content(root, summary):
                             "loss = logaddexp(0, dot(u_old,v_old)) - y*dot(u_old,v_old)")
     add_source_code(blocks, root, excerpts.get("手写 SGNS 梯度更新"))
     heading(blocks, "训练参数", level=2)
-    table(blocks, ["基线参数", "设置"], scalar_rows(baseline.get("params", {})), [0.45, 0.55])
     params = baseline.get("params", {})
+    walk_keys = ("walk_length", "walk_len", "num_walks", "walks_per_node", "p", "q", "seed")
+    walk_params = {key: params[key] for key in walk_keys if key in params}
+    paired_table(blocks, ["游走与复现", "设置", "向量训练", "设置"],
+                 scalar_rows(walk_params), scalar_rows(params, skip=walk_keys))
     paragraph(blocks, "各轮使用同一批游走序列，学习率按轮次线性衰减。")
 
     heading(blocks, "6 Node2Vec 实验结果")
-    nm_rows = [
-        ("实际训练节点数", first(nm, "trained_nodes", "trained_node_count")),
+    training_metrics = [
+        ("训练节点数", first(nm, "trained_nodes", "trained_node_count")),
         ("训练覆盖率", pct(first(nm, "coverage", "training_coverage"))),
         ("嵌入维度", first(nm, "embedding_dim", "dimensions", "dimension",
                              default=first(baseline.get("params", {}), "dimensions", "vector_size", "embedding_dim"))),
-        ("采样及训练总用时（秒）", first(nm, "elapsed_seconds", "elapsed_sec", "duration_seconds")),
+        ("总耗时（秒）", first(nm, "elapsed_seconds", "elapsed_sec", "duration_seconds")),
+    ]
+    sampling_metrics = [
         ("游走条数", first(nm, "walk_count")),
         ("累计正样本对", first(nm, "positive_pairs")),
         ("累计负样本", first(nm, "negative_samples")),
     ]
     if first(nm, "all_finite", "finite") is not None:
-        nm_rows.append(("向量是否全部有限", first(nm, "all_finite", "finite")))
-    table(blocks, ["指标", "实测结果"], nm_rows, [0.60, 0.40])
+        training_metrics.append(("向量全部有限", first(nm, "all_finite", "finite")))
+    table(blocks, ["类别", "指标", "实测值"], [
+        (category, label, value)
+        for category, metrics in [("训练", training_metrics), ("采样", sampling_metrics)]
+        for label, value in metrics
+    ], align=("left", "left", "right"))
     heading(blocks, "作者向量的覆盖情况", level=2)
     paragraph(blocks, "基线模型（q=1）训练完成后，Python 将向量写入作者节点的 `embedding` 属性。"
               "TuGraph 中的 23,133 位作者均有 32 维向量，覆盖率为 100%。")
@@ -566,11 +599,12 @@ def build_content(root, summary):
             rp = run.get("params", run)
             h = series(first(rm, "history", "loss_history", "losses", default=[]),
                        ("loss", "avg_loss", "mean_loss", "average_loss"))
+            elapsed = first(rm, "elapsed_seconds", "elapsed_sec")
             rows.append((first(rp, "q", default=run.get("q")),
-                         metric(rm, "elapsed_seconds", "elapsed_sec", digits=2),
+                         f"{elapsed:.2f}" if elapsed is not None else "未记录",
                          h[-1][1] if h else first(rm, "final_loss"),
                          pct(first(rm, "coverage", "training_coverage"))))
-        table(blocks, ["q", "采样与训练耗时（秒）", "最终损失", "训练覆盖率"], rows)
+        table(blocks, ["q", "耗时（秒）", "最终损失", "覆盖率"], rows, align="right")
         if all("mean_top10_coauthor_fraction" in run for run in comparisons):
             best_loss = min(rows, key=lambda row: row[2])
             paragraph(blocks,
@@ -583,11 +617,11 @@ def build_content(root, summary):
             paragraph(blocks,
                 "下表对每份 10 人名单计算两个比例，再对查询作者取平均。第二列统计名单中有多少人与查询作者合写过论文。"
                 "第三列统计名单中有多少人也出现在同一作者的 q=1 名单里，顺序可以不同。q=1 与自己的名单完全重合，因此这一行是 100%。")
-            table(blocks, ["q", "10 位近邻中已有合作者的比例", "与 q=1 名单的重合比例"], [
+            table(blocks, ["q", "前十中已有合作的比例", "与 q=1 的重合率"], [
                 (run["q"], pct(run["mean_top10_coauthor_fraction"]),
                  pct(run.get("mean_top10_overlap_with_baseline")))
                 for run in comparisons
-            ])
+            ], align="right")
             variants = [run for run in comparisons if run.get("run") != baseline.get("run")]
             fractions = [run["mean_top10_coauthor_fraction"] for run in comparisons]
             if variants and all("mean_top10_overlap_with_baseline" in run for run in variants):
@@ -606,20 +640,30 @@ def build_content(root, summary):
 
     similar = summary.get("similar_authors", [])
     if similar:
-        heading(blocks, "三位作者的合作圈", level=2)
-        table(blocks, ["作者", "合作者总数", "前十近邻中的直接合作者", "最相似的作者", "两人的余弦相似度"], [
-            (str(query["query_author_id"]), query["query_degree"],
-             sum(row["already_coauthor"] for row in query["neighbors"][:10]),
-             str(query["neighbors"][0]["author_id"]), query["neighbors"][0]["similarity"])
-            for query in similar[:3] if query.get("neighbors")
-        ])
+        heading(blocks, "三位作者的前十名单里，谁和他们合写过论文？", level=2)
+        examples = [query for query in similar[:3] if query.get("neighbors")]
+        paragraph(blocks, "以三位作者为例，对照两份名单。一份是 TuGraph 中和这位作者合写过论文的所有人，"
+                  "另一份是 Node2Vec 在全图中找出的、与这位作者向量最相似的十个人。"
+                  "“前十中合作者”统计同时出现在两份名单中的人数。最后一列给出相似度排名第一的作者，括号内是余弦相似度。")
+        table(blocks, ["作者", "合作者总数", "前十中合作者", "最相似作者"], [
+            (str(q["query_author_id"]), q["query_degree"], sum(row["already_coauthor"] for row in q["neighbors"][:10]),
+             f"{q['neighbors'][0]['author_id']}（{q['neighbors'][0]['similarity']:.6f}）")
+            for q in examples
+        ], align="right")
 
-        example = next((query for query in similar[:3] if query["query_author_id"] == 68456), None)
+        full_lists = [str(q["query_author_id"]) for q in examples
+                      if q["query_degree"] > 10 and len(q["neighbors"]) >= 10
+                      and all(row["already_coauthor"] for row in q["neighbors"][:10])]
+        if full_lists:
+            paragraph(blocks, f"作者 {' 和 '.join(full_lists)} 各自的前十位都是已有合作者。"
+                      "他们还有其他合作者，只是与本人的向量相似度排在十名以外。")
+        example = next((query for query in examples if query["query_author_id"] == 68456), None)
         if example:
             candidates = [row["author_id"] for row in example["neighbors"][:10]]
             direct = sorted(row["author_id"] for row in example["neighbors"][:10] if row["already_coauthor"])
-            paragraph(blocks, f"作者 68456 有 {example['query_degree']} 位合作者。TuGraph 中的合作边显示，"
-                      f"编号为 {'、'.join(map(str, direct))} 的 {len(direct)} 位合作者也出现在向量近邻的前十名单中。"
+            paragraph(blocks, f"作者 68456 一共有 {example['query_degree']} 位合作者，其中 {len(direct)} 位进入了前十。"
+                      f"十人名单中余下的 {len(candidates) - len(direct)} 位也与 68456 的向量相似，但在原图中和这位作者没有直接合作记录。"
+                      f"将这十个编号与 TuGraph 中的合作边核对，得到的 {len(direct)} 人是 {'、'.join(map(str, direct))}。"
                       "[三位作者的完整近邻名单](results/similar_authors.csv)")
             query_block(blocks, "第 7 节：近邻名单中的直接合作者",
                         "MATCH (a:Author {author_id: 68456})-[:COAUTHOR]->(b:Author)\n"
@@ -637,12 +681,12 @@ def build_content(root, summary):
         else:
             paragraph(blocks, "测试状态为 {}，失败 {} 项，运行错误 {} 项。[逐项运行记录](results/tests.log)".format(
                 tests.get("status"), tests.get("failures"), tests.get("errors")))
-        table(blocks, ["测试对象", "用例数", "主要检查内容"], [
-            ("PageRank", 4, "对称图的分数、孤立节点的处理、迭代停止条件及参数取值"),
-            ("Node2Vec 与 SGNS", 7, "游走概率、负采样、向量更新、训练覆盖率及固定种子下的复现"),
-            ("余弦相似度", 2, "近邻的分数与次序、排除自身和零向量、同分时的排序"),
-            ("图结构与结果回读", 7, "边记录的完整性、目标子图、作者编号对应关系、分页与异常数据"),
-        ])
+        table(blocks, ["测试对象", "用例", "检查内容"], [
+            ("PageRank", 4, "对称图分数、孤立节点、停止条件、参数范围"),
+            ("Node2Vec 与 SGNS", 7, "游走、负采样、向量更新、训练覆盖率、固定种子复现"),
+            ("余弦相似度", 2, "近邻得分与排序、排除自身和零向量、同分排序"),
+            ("图结构与回读", 7, "边的完整性、目标子图、作者编号映射、分页与异常数据"),
+        ], align=("left", "right", "left"))
     elif isinstance(validation, dict) and validation:
         if validation.get("description"):
             paragraph(blocks, validation["description"])
@@ -651,9 +695,9 @@ def build_content(root, summary):
             table(blocks, ["检查", "实际结果"], [
                 (c.get("name"), c.get("result", c.get("passed"))) if isinstance(c, dict)
                 else (str(c), "已记录") for c in checks
-            ], [0.65, 0.35])
+            ])
         elif scalar_rows(validation, skip=("description",)):
-            table(blocks, ["检查项", "记录"], scalar_rows(validation, skip=("description",)), [0.65, 0.35])
+            table(blocks, ["检查项", "记录"], scalar_rows(validation, skip=("description",)))
     else:
         paragraph(blocks, "当前实验摘要中没有测试记录，可按第 9 节命令运行测试。")
 
@@ -714,33 +758,42 @@ def add_reproduction(blocks):
         "├── figures/                  # 图模型、实验图表与 TuGraph 查询结果截图\n"
         "├── results/                  # 参数、日志、计算结果和校验记录\n"
         "└── 作业2_结果核对.cypher       # 平台结果查询")
-    paths = [
-        ("src/algorithms.py", "PageRank、Node2Vec、SGNS 与余弦相似度实现"),
-        ("src/data_pipeline.py", "下载清洗、REST 通信、导入、读回与结果比对"),
-        ("src/experiments.py", "参数设置、对比实验、图表与结果汇总"),
-        ("src/pagerank_analysis.py", "PageRank 分数分布、名单重合与合作边贡献"),
-        ("src/pagerank_connectivity.py", "作者名单能直接联系到的人数与节点移除实验"),
-        ("src/neighborhood_analysis.py", "全图向量近邻、合作距离及合作人数分组统计"),
-        ("src/link_recovery.py", "隐藏合作关系、重新训练与候选作者评分"),
-        ("results/summary.json", "实验参数与统计结果汇总"),
-        ("results/preprocessing_stats.json", "清洗统计和原始文件 SHA-256"),
-        ("results/graph_validation.json", "导入后的拓扑完整性验证"),
-        ("results/tugraph_snapshot.json", "通过 REST 读取的全部节点和边"),
-        ("results/rest_audit_import.json", "图建模、数据导入与查询记录"),
-        ("results/rest_audit_writeback.json", "结果回写和查询记录"),
-        ("results/writeback_validation.json", "全量作者分数、排名及向量的比对结论"),
-        ("results/pagerank.csv", "全部作者的 PageRank 分数与排名"),
-        ("results/pagerank_analysis.json", "排名重合人数与作者分数来源"),
-        ("results/pagerank_connectivity.json", "三种选人方式的直接联系人数与连通分量变化"),
-        ("results/embeddings.npy", "q=1 基线的完整节点向量"),
-        ("results/author_ids.csv", "向量行号与作者编号映射"),
-        ("results/similar_authors.csv", "三位示例作者的 Top-10 近邻"),
-        ("results/neighborhood_analysis.json", "各类近邻的实测数量与随机参照"),
-        ("results/link_recovery.json", "隐藏合作关系实验的划分、样本量与评分"),
-        ("results/experiment.log", "采样与训练日志"),
-        ("results/tests.log", "测试运行记录"),
+    file_groups = [
+        ("分析代码", [
+            ("核心算法", "src/algorithms.py", "PageRank、Node2Vec、SGNS 与余弦相似度"),
+            ("数据处理", "src/data_pipeline.py", "数据清洗、REST 通信、导入及回读核对"),
+            ("实验流程", "src/experiments.py", "参数设置、对比实验与绘图"),
+            ("排名分析", "src/pagerank_analysis.py", "分数分布、名单重合与合作边贡献"),
+            ("连通性分析", "src/pagerank_connectivity.py", "直接联系人数与节点移除实验"),
+            ("向量近邻", "src/neighborhood_analysis.py", "全图近邻、合作距离与分组统计"),
+            ("隐藏边实验", "src/link_recovery.py", "隐藏合作关系、重新训练与候选评分"),
+        ]),
+        ("数据与校验", [
+            ("实验汇总", "results/summary.json", "实验参数与统计结果"),
+            ("清洗记录", "results/preprocessing_stats.json", "清洗统计与原始文件 SHA-256"),
+            ("图结构校验", "results/graph_validation.json", "导入后的拓扑完整性"),
+            ("图快照", "results/tugraph_snapshot.json", "通过 REST 读取的全部节点和边"),
+            ("导入日志", "results/rest_audit_import.json", "建模、导入与查询记录"),
+            ("回写日志", "results/rest_audit_writeback.json", "结果回写与查询记录"),
+            ("回写校验", "results/writeback_validation.json", "全部作者的分数、排名和向量核对结果"),
+        ]),
+        ("结果与日志", [
+            ("作者排名", "results/pagerank.csv", "全部作者的 PageRank 分数与排名"),
+            ("分数分解", "results/pagerank_analysis.json", "排名重合人数与分数来源"),
+            ("连通性结果", "results/pagerank_connectivity.json", "三种名单的联系人数与连通分量变化"),
+            ("作者向量", "results/embeddings.npy", "q=1 基线的完整节点向量"),
+            ("作者编号", "results/author_ids.csv", "向量行号与原始作者编号的对应关系"),
+            ("示例近邻", "results/similar_authors.csv", "三位作者各自的前十近邻"),
+            ("全网近邻", "results/neighborhood_analysis.json", "各类近邻的数量与随机参照"),
+            ("隐藏边结果", "results/link_recovery.json", "测试边划分、样本量与评分"),
+            ("训练日志", "results/experiment.log", "采样与训练过程"),
+            ("测试日志", "results/tests.log", "各项测试运行记录"),
+        ]),
     ]
-    table(blocks, ["文件", "内容"], [("[{}]({})".format(p,p),d) for p,d in paths])
+    for group, files in file_groups:
+        table(blocks, [group, "内容"], [
+            (f"[{label}]({path})", description) for label, path, description in files
+        ])
 
 
 def section_anchor(text):
@@ -768,7 +821,8 @@ def markdown_text(blocks):
         elif kind=="table":
             rows=[b["headers"]]+b["rows"]
             lines=["| "+" | ".join(str(x).replace("|","\\|").replace("\n"," ") for x in r)+" |" for r in rows]
-            lines.insert(1,"| "+" | ".join("---" for _ in b["headers"])+" |")
+            markers = {"left": ":---", "center": ":---:", "right": "---:"}
+            lines.insert(1, "| " + " | ".join(markers[align] for align in b["align"]) + " |")
             out += ["\n".join(lines)]
         elif kind=="image":
             out += ["!["+b["caption"]+"]("+b["relative_path"]+")"]
