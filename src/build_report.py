@@ -804,21 +804,26 @@ def section_anchor(text):
 
 
 def table_markdown(block):
-    rows = [block["headers"], *block["rows"]]
-    lines = ["| " + " | ".join(str(cell).replace("|", "\\|").replace("\n", " ") for cell in row) + " |"
-             for row in rows]
-    markers = {"left": ":---", "center": ":---:", "right": "---:"}
-    lines.insert(1, "| " + " | ".join(markers[a] for a in block["align"]) + " |")
     path = "figures/tables/" + block["name"]
-    label = "文件链接" if block["file_index"] else "表格数据"
-    return "\n".join([
+    picture = "\n".join([
         "<picture>",
         f'  <source media="(max-width: 500px)" srcset="{path}-mobile.svg">',
         f'  <source media="(max-width: 780px)" srcset="{path}-tablet.svg">',
         f'  <img src="{path}.svg" width="100%" alt="{escape(block["title"], quote=True)}">',
         "</picture>",
+    ])
+    if not block["file_index"]:
+        return picture
+
+    rows = [block["headers"], *block["rows"]]
+    lines = ["| " + " | ".join(str(cell).replace("|", "\\|").replace("\n", " ") for cell in row) + " |"
+             for row in rows]
+    markers = {"left": ":---", "center": ":---:", "right": "---:"}
+    lines.insert(1, "| " + " | ".join(markers[a] for a in block["align"]) + " |")
+    return "\n".join([
+        picture,
         "",
-        f"<details><summary>{label}</summary>",
+        "<details><summary>文件链接</summary>",
         "",
         *lines,
         "",

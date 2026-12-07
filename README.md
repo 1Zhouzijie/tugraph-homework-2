@@ -36,19 +36,6 @@ ca-CondMat 合作网络包含 23,133 位作者和 93,439 对合作关系。实�
   <img src="figures/tables/dataset.svg" width="100%" alt="原始数据、清洗和入库后的图规模">
 </picture>
 
-<details><summary>表格数据</summary>
-
-| 阶段 | 统计项 | 数量 |
-| :--- | :--- | ---: |
-| 原始数据 | 数据行（不含注释） | 186,936 |
-| 原始数据 | 作者节点 | 23,133 |
-| 原始数据 | 无向节点对（含自环） | 93,497 |
-| 清洗 | 移除的自环 | 58 |
-| 清洗 | 无向合作边 | 93,439 |
-| 入库 | 有向存储边 | 186,878 |
-
-</details>
-
 原文件里，同一对作者通常有正反两条记录。先提取所有作者编号，去掉两端编号相同的记录，再将每对编号按从小到大排序并去重。导入 TuGraph 时，每对作者各存一条指向对方的边，这样从任一作者出发都能沿出边查到合作者。
 
 ![图1 清洗后合作网络的度分布](figures/degree_distribution.png)
@@ -58,16 +45,6 @@ ca-CondMat 合作网络包含 23,133 位作者和 93,439 对合作关系。实�
   <source media="(max-width: 780px)" srcset="figures/tables/graph-model-tablet.svg">
   <img src="figures/tables/graph-model.svg" width="100%" alt="作者节点与合作边的定义">
 </picture>
-
-<details><summary>表格数据</summary>
-
-| 图模型 | 含义 |
-| :--- | :--- |
-| 顶点 `Author` | 每位作者一个顶点，以原始编号 `author_id` 为主键 |
-| 边 `COAUTHOR` | 连接两位作者，每对合作关系按两个方向存储 |
-| 编号映射 | `author_id` 对应作者在向量矩阵中的行号 |
-
-</details>
 
 ![TuGraph 图模型：COAUTHOR 边的两端均为 Author 类型](figures/coauthor_schema_300.png)
 
@@ -91,17 +68,6 @@ RETURN a, r, b LIMIT 8;
   <source media="(max-width: 780px)" srcset="figures/tables/environment-tablet.svg">
   <img src="figures/tables/environment.svg" width="100%" alt="本地软件版本与 TuGraph 运行环境">
 </picture>
-
-<details><summary>表格数据</summary>
-
-| 本地软件与版本 | 运行环境 |
-| :--- | :--- |
-| Python 3.9.6 | TuGraph 版本 · 4.5.0 |
-| NumPy 2.0.2 | 容器 · tugraph-hw1 |
-| requests 2.32.5 | 容器架构 · x86_64 |
-| Matplotlib 3.9.4 | 执行路径 · Local Python + TuGraph REST |
-
-</details>
 
 将清洗后的作者表和合作关系表导入 `condmat_hw2` 子图，再通过 REST 分页读取节点和边。Python 按作者整理出边，构建邻接表。
 
@@ -148,14 +114,6 @@ D = sum(PR(u), for out_degree(u) == 0)
   <img src="figures/tables/pagerank-parameters.svg" width="100%" alt="PageRank 迭代参数">
 </picture>
 
-<details><summary>表格数据</summary>
-
-| 阻尼系数 | 迭代上限 | 收敛阈值 |
-| :---: | :---: | :---: |
-| 0.85 | 200 | 1e-08 |
-
-</details>
-
 源码位置：[src/algorithms.py 第 67–86 行](src/algorithms.py#L67-L86)。
 
 ```python
@@ -188,18 +146,6 @@ D = sum(PR(u), for out_degree(u) == 0)
   <img src="figures/tables/pagerank-results.svg" width="100%" alt="PageRank 迭代与收敛结果">
 </picture>
 
-<details><summary>表格数据</summary>
-
-| 阶段 | 指标 | 结果 |
-| :--- | :--- | ---: |
-| 迭代 | 迭代轮数 | 80 |
-| 迭代 | 已达到收敛条件 | 是 |
-| 收敛 | 最终 L1 差 | 8.981e-09 |
-| 收敛 | 分数总和 | 1 |
-| 运行 | 耗时（秒） | 0.092812 |
-
-</details>
-
 ![图2 PageRank 收敛过程](figures/pagerank_convergence.png)
 
 ![图3 PageRank 排名前20的作者](figures/pagerank_top20.png)
@@ -209,23 +155,6 @@ D = sum(PR(u), for out_degree(u) == 0)
   <source media="(max-width: 780px)" srcset="figures/tables/pagerank-top20-tablet.svg">
   <img src="figures/tables/pagerank-top20.svg" width="100%" alt="PageRank 排名前 20 的作者">
 </picture>
-
-<details><summary>表格数据</summary>
-
-| 排名 | 作者编号 | 合作度 | PageRank | 排名 | 作者编号 | 合作度 | PageRank |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **1** | 73647 | 279 | 0.001102399 | **11** | 22987 | 182 | 0.000474173 |
-| **2** | 52658 | 252 | 0.000796335 | **12** | 84209 | 98 | 0.000472357 |
-| **3** | 78667 | 201 | 0.000599630 | **13** | 97788 | 158 | 0.000467748 |
-| **4** | 101425 | 165 | 0.000569417 | **14** | 9991 | 88 | 0.000447344 |
-| **5** | 91392 | 124 | 0.000557726 | **15** | 101191 | 102 | 0.000443755 |
-| **6** | 46269 | 142 | 0.000513017 | **16** | 45942 | 138 | 0.000439050 |
-| **7** | 101355 | 124 | 0.000510559 | **17** | 15439 | 148 | 0.000429542 |
-| **8** | 22757 | 125 | 0.000509750 | **18** | 26075 | 101 | 0.000422919 |
-| **9** | 97632 | 190 | 0.000504319 | **19** | 56672 | 92 | 0.000400534 |
-| **10** | 46016 | 131 | 0.000478125 | **20** | 8536 | 94 | 0.000395662 |
-
-</details>
 
 合作人数与 PageRank 分数的 Pearson 相关系数为 0.928。作者 73647 有 279 位合作者，在全图中排名第一。
 
@@ -253,17 +182,6 @@ ORDER BY a.pr_rank LIMIT 20;
   <img src="figures/tables/pagerank-share.svg" width="100%" alt="排名靠前的作者及其 PageRank 分数占比">
 </picture>
 
-<details><summary>表格数据</summary>
-
-| 范围 | 人数 | 人数占比 | 分数占比 |
-| :--- | ---: | ---: | ---: |
-| 前 20 名 | 20 | 0.09% | 1.05% |
-| 前 100 名 | 100 | 0.43% | 3.46% |
-| 前 1% | 232 | 1.00% | 6.33% |
-| 前 10% | 2,314 | 10.00% | 29.42% |
-
-</details>
-
 排名前 1% 的 232 位作者占总分的 6.33%。把范围扩大到前 10%，随机游走每 100 次停留中，平均约有 29 次落在这组作者身上。
 
 ### 选一批作者，能直接联系到多少位不同的合作者？
@@ -276,16 +194,6 @@ ORDER BY a.pr_rank LIMIT 20;
   <img src="figures/tables/pagerank-reach.svg" width="100%" alt="三种作者名单直接联系到的合作者人数">
 </picture>
 
-<details><summary>表格数据</summary>
-
-| 入选人数 | PageRank | 合作人数 | 随机均值 |
-| ---: | ---: | ---: | ---: |
-| 20 | 2,156 | 1,984 | 152.5 |
-| 100 | 5,022 | 4,435 | 769.5 |
-| 232 | 7,321 | 6,561 | 1,675.1 |
-
-</details>
-
 选 100 人时，PageRank 名单能多联系到 587 位不同作者。合作人数名单有 8,930 条边通向名单外，去重后是 4,435 人。PageRank 名单有 8,683 条边通向名单外，去重后是 5,022 人。合作人数名单虽然多出 247 条对外合作边，重复联系同一人的次数也多了 834 次。
 
 ### 移除排名靠前的作者，原有合作网络会怎样变化？
@@ -297,16 +205,6 @@ ORDER BY a.pr_rank LIMIT 20;
   <source media="(max-width: 780px)" srcset="figures/tables/pagerank-connectivity-tablet.svg">
   <img src="figures/tables/pagerank-connectivity.svg" width="100%" alt="移除作者后与原最大连通分量分开的作者人数">
 </picture>
-
-<details><summary>表格数据</summary>
-
-| 移除人数 | PageRank | 合作人数 | 随机均值 |
-| ---: | ---: | ---: | ---: |
-| 20 | 76 | 44 | 3.6 |
-| 100 | 210 | 144 | 20.2 |
-| 232 | 386 | 243 | 48.4 |
-
-</details>
 
 PageRank 前 100 名都在原最大分量内。移除这 100 位后，最大一组还有 21,053 人，另有 210 位作者分散到较小的组中。按合作人数选出的前 100 名对应 144 人，随机移除 100 人平均对应 20.2 人。在这张合作图上，移除 PageRank 高分作者后，更多原本相连的作者与主群分开。[名单覆盖与连通性实验](results/pagerank_connectivity.json)
 
@@ -402,18 +300,6 @@ def sgns_update(W_in, W_out, center, positive, negative_indices, learning_rate):
   <img src="figures/tables/node2vec-parameters.svg" width="100%" alt="Node2Vec 随机游走与向量训练参数">
 </picture>
 
-<details><summary>表格数据</summary>
-
-| 游走与复现 | 设置 | 向量训练 | 设置 |
-| :--- | ---: | :--- | ---: |
-| 游走节点数 | 20 | 向量维度 | 32 |
-| 每节点游走次数 | 2 | 上下文窗口半径 | 2 |
-| 返回参数 p | 1 | 负样本数 | 2 |
-| 出入参数 q | 1 | 训练轮数 | 5 |
-| 随机种子 | 42 | 学习率 | 0.05 |
-
-</details>
-
 各轮使用同一批游走序列，学习率按轮次线性衰减。
 
 ## 6 Node2Vec 实验结果
@@ -423,20 +309,6 @@ def sgns_update(W_in, W_out, center, positive, negative_indices, learning_rate):
   <source media="(max-width: 780px)" srcset="figures/tables/node2vec-results-tablet.svg">
   <img src="figures/tables/node2vec-results.svg" width="100%" alt="Node2Vec 训练与采样结果">
 </picture>
-
-<details><summary>表格数据</summary>
-
-| 类别 | 指标 | 实测值 |
-| :--- | :--- | ---: |
-| 训练 | 训练节点数 | 23,133 |
-| 训练 | 训练覆盖率 | 100.00% |
-| 训练 | 嵌入维度 | 32 |
-| 训练 | 总耗时（秒） | 214.579365 |
-| 采样 | 游走条数 | 46,266 |
-| 采样 | 累计正样本对 | 17,118,420 |
-| 采样 | 累计负样本 | 34,236,840 |
-
-</details>
 
 ### 作者向量的覆盖情况
 
@@ -469,16 +341,6 @@ RETURN '具有 32 维向量的作者数' AS item, count(a) AS authors;
   <img src="figures/tables/q-training.svg" width="100%" alt="不同 q 值下的耗时、损失和训练覆盖率">
 </picture>
 
-<details><summary>表格数据</summary>
-
-| q | 耗时（秒） | 最终损失 | 覆盖率 |
-| ---: | ---: | ---: | ---: |
-| 1 | 214.58 | 0.095732 | 100.00% |
-| 0.5 | 223.60 | 0.100307 | 100.00% |
-| 2 | 221.27 | 0.088004 | 100.00% |
-
-</details>
-
 三组实验的训练覆盖率都是 100%，即每位作者都参与了正样本训练。最终损失是最后一轮在正、负样本上的平均损失，本次 q=2 时最低（0.0880）。
 
 从至少有 5 位合作者的作者中抽取同一组 30 人（抽样种子 2026）。对每位作者，用三组向量各取余弦相似度最高的 10 位，得到三份可以逐人比较的名单。
@@ -490,16 +352,6 @@ RETURN '具有 32 维向量的作者数' AS item, count(a) AS authors;
   <source media="(max-width: 780px)" srcset="figures/tables/q-neighbors-tablet.svg">
   <img src="figures/tables/q-neighbors.svg" width="100%" alt="不同 q 值下的前十名单与基线重合率">
 </picture>
-
-<details><summary>表格数据</summary>
-
-| q | 前十中已有合作的比例 | 与 q=1 的重合率 |
-| ---: | ---: | ---: |
-| 1 | 52.33% | 100.00% |
-| 0.5 | 50.00% | 74.33% |
-| 2 | 52.00% | 73.67% |
-
-</details>
 
 改变 q 后，每份 10 人名单平均保留了基线中的 7.37 至 7.43 人，约有两三位近邻发生变化。三组名单中已有合作者的占比介于 50.00% 和 52.33% 之间。在这批作者中，游走方向改变了部分近邻人选，但每份名单里仍有大约一半是已有合作者。
 
@@ -516,16 +368,6 @@ RETURN '具有 32 维向量的作者数' AS item, count(a) AS authors;
   <source media="(max-width: 780px)" srcset="figures/tables/neighbor-distance-tablet.svg">
   <img src="figures/tables/neighbor-distance.svg" width="100%" alt="相似度前十的作者与查询作者之间的合作距离">
 </picture>
-
-<details><summary>表格数据</summary>
-
-| 作者关系 | 前十记录数（占比） | 随机期望占比 |
-| :--- | ---: | ---: |
-| 直接合作 | 97,537 (42.16%) | 0.035% |
-| 相隔两步 | 93,096 (40.24%) | 0.402% |
-| 其余作者 | 40,697 (17.59%) | 99.563% |
-
-</details>
 
 前十近邻中有 82.41% 可以通过一条或两条合作边找到。随机选人时，这一比例为 0.437%。按向量相似度找人，名单明显集中在作者自己的合作圈内。其余记录中，有 27,968 条的两位作者至少相隔三条合作边，另有 12,729 条来自互不连通的作者。
 
@@ -548,15 +390,6 @@ RETURN '具有 32 维向量的作者数' AS item, count(a) AS authors;
   <img src="figures/tables/mutual-neighbors.svg" width="100%" alt="互列前十与单方列入前十的作者对">
 </picture>
 
-<details><summary>表格数据</summary>
-
-| 近邻关系 | 作者对数 | 合作对数 | 合作占比 |
-| :--- | ---: | ---: | ---: |
-| 互列前十 | 75,395 | 40,262 | 53.40% |
-| 仅一方列入 | 80,540 | 17,013 | 21.12% |
-
-</details>
-
 互列前十的作者对，直接合作占比高出 32.28 个百分点。如果想从相似作者名单中找已有合作者，可以先看双方都把对方排进前十的作者对。只看这一组也会漏掉 17,013 对仅出现在单方名单中的直接合作者。[全网近邻统计](results/neighborhood_analysis.json)
 
 ### 隐藏合作关系后，Node2Vec 还能把真实合作者排在前面吗？
@@ -575,17 +408,6 @@ RETURN '具有 32 维向量的作者数' AS item, count(a) AS authors;
   <img src="figures/tables/hidden-collaborations.svg" width="100%" alt="隐藏合作关系后的排序得分">
 </picture>
 
-<details><summary>表格数据</summary>
-
-| 评估项 | 全部 | 有共同合作者 | 无共同合作者 |
-| :--- | ---: | ---: | ---: |
-| 合作关系（对） | 9,129 | 8,808 | 321 |
-| Node2Vec | 98.04% | 98.93% | 73.59% |
-| 共同合作者法 | 98.15% | 99.91% | 49.64% |
-| 随机排序期望 | 50.00% | 50.00% | 50.00% |
-
-</details>
-
 整体来看，每 100 次比较，Node2Vec 平均得 98.04 分，按共同合作者人数排序得 98.15 分。两种方法整体得分接近，因为样本中有 8,808 对在隐藏合作边后仍有共同合作者，两种方法在这组的得分都很高。
 
 差别出现在没有共同合作者的 321 对。按人数排序时，B 和 A 的共同合作者数是 0，许多对照作者也是 0，打平只能得半分，所以平均得分为 49.64%，接近随机排序。在同一组中，Node2Vec 得到 73.59%。即使少了共同合作者这条线索，向量相似度仍能让真实合作者更常排在对照作者前面。[隐藏边实验记录](results/link_recovery.json)
@@ -599,16 +421,6 @@ RETURN '具有 32 维向量的作者数' AS item, count(a) AS authors;
   <source media="(max-width: 780px)" srcset="figures/tables/author-examples-tablet.svg">
   <img src="figures/tables/author-examples.svg" width="100%" alt="三位作者的合作人数与向量近邻">
 </picture>
-
-<details><summary>表格数据</summary>
-
-| 作者 | 合作者总数 | 前十中合作者 | 最相似作者 |
-| ---: | ---: | ---: | ---: |
-| 73647 | 279 | 10 | 18080（0.926489） |
-| 53880 | 77 | 10 | 57626（0.863534） |
-| 68456 | 7 | 4 | 61800（0.950133） |
-
-</details>
 
 作者 73647 和 53880 各自的前十位都是已有合作者。他们还有其他合作者，只是与本人的向量相似度排在十名以外。
 
@@ -632,17 +444,6 @@ ORDER BY b.author_id;
   <source media="(max-width: 780px)" srcset="figures/tables/tests-tablet.svg">
   <img src="figures/tables/tests.svg" width="100%" alt="各类测试的用例数与检查内容">
 </picture>
-
-<details><summary>表格数据</summary>
-
-| 测试对象 | 用例 | 检查内容 |
-| :--- | ---: | :--- |
-| PageRank | 4 | 对称图分数、孤立节点、停止条件、参数范围 |
-| Node2Vec 与 SGNS | 7 | 游走、负采样、向量更新、训练覆盖率、固定种子复现 |
-| 余弦相似度 | 2 | 近邻得分与排序、排除自身和零向量、同分排序 |
-| 图结构与回读 | 7 | 边的完整性、目标子图、作者编号映射、分页与异常数据 |
-
-</details>
 
 ## 9 本地复现
 
