@@ -38,7 +38,10 @@ ca-CondMat 合作网络包含 23,133 位作者和 93,439 对合作关系。实�
 
 原文件里，同一对作者通常有正反两条记录。先提取所有作者编号，去掉两端编号相同的记录，再将每对编号按从小到大排序并去重。导入 TuGraph 时，每对作者各存一条指向对方的边，这样从任一作者出发都能沿出边查到合作者。
 
-![图1 清洗后合作网络的度分布](figures/degree_distribution.png)
+<p align="center">
+  <a href="figures/degree_distribution.png?raw=true"><img src="figures/degree_distribution.png" width="680" alt="图1 清洗后合作网络的度分布"></a><br>
+  <sub>图1 清洗后合作网络的度分布</sub>
+</p>
 
 <picture>
   <source media="(max-width: 500px)" srcset="figures/tables/graph-model-mobile.svg">
@@ -46,7 +49,10 @@ ca-CondMat 合作网络包含 23,133 位作者和 93,439 对合作关系。实�
   <img src="figures/tables/graph-model.svg" width="100%" alt="作者节点与合作边的定义">
 </picture>
 
-![TuGraph 图模型：COAUTHOR 边的两端均为 Author 类型](figures/coauthor_schema_300.png)
+<p align="center">
+  <a href="figures/coauthor_schema_300.png?raw=true"><img src="figures/coauthor_schema_300.png" width="190" alt="TuGraph 图模型：COAUTHOR 边的两端均为 Author 类型"></a><br>
+  <sub>TuGraph 图模型：COAUTHOR 边的两端均为 Author 类型</sub>
+</p>
 
 图中的圆圈表示顶点类型 `Author`。箭头两端都是该类型，表示一条 `COAUTHOR` 边连接两位共同发表过论文的作者。
 
@@ -59,7 +65,10 @@ MATCH (a:Author {author_id: 73647})-[r:COAUTHOR]->(b:Author)
 RETURN a, r, b LIMIT 8;
 ```
 
-![作者 73647 与其中 8 位合作者](figures/query_coauthor_graph.png)
+<p align="center">
+  <a href="figures/query_coauthor_graph.png?raw=true"><img src="figures/query_coauthor_graph.png" width="400" alt="作者 73647 与其中 8 位合作者"></a><br>
+  <sub>作者 73647 与其中 8 位合作者</sub>
+</p>
 
 ## 2 实验环境与 TuGraph 数据读写
 
@@ -82,7 +91,10 @@ MATCH (:Author)-[r:COAUTHOR]->(:Author)
 RETURN count(r) AS directed_records;
 ```
 
-![TuGraph 中的 186,878 条有向合作边记录](figures/query_edge_count.png)
+<p align="center">
+  <a href="figures/query_edge_count.png?raw=true"><img src="figures/query_edge_count.png" width="340" alt="TuGraph 中的 186,878 条有向合作边记录"></a><br>
+  <sub>TuGraph 中的 186,878 条有向合作边记录</sub>
+</p>
 
 ## 3 PageRank 原理与自主实现
 
@@ -146,9 +158,15 @@ D = sum(PR(u), for out_degree(u) == 0)
   <img src="figures/tables/pagerank-results.svg" width="100%" alt="PageRank 迭代与收敛结果">
 </picture>
 
-![图2 PageRank 收敛过程](figures/pagerank_convergence.png)
+<p align="center">
+  <a href="figures/pagerank_convergence.png?raw=true"><img src="figures/pagerank_convergence.png" width="680" alt="图2 PageRank 收敛过程"></a><br>
+  <sub>图2 PageRank 收敛过程</sub>
+</p>
 
-![图3 PageRank 排名前20的作者](figures/pagerank_top20.png)
+<p align="center">
+  <a href="figures/pagerank_top20.png?raw=true"><img src="figures/pagerank_top20.png" width="660" alt="图3 PageRank 排名前20的作者"></a><br>
+  <sub>图3 PageRank 排名前20的作者</sub>
+</p>
 
 <picture>
   <source media="(max-width: 500px)" srcset="figures/tables/pagerank-top20-mobile.svg">
@@ -170,7 +188,10 @@ RETURN a.pr_rank AS pr_rank, a.author_id AS author_id, a.pagerank AS pagerank
 ORDER BY a.pr_rank LIMIT 20;
 ```
 
-![TuGraph 中 PageRank 前 10 名作者的编号、名次和得分](figures/query_pagerank.png)
+<p align="center">
+  <a href="figures/query_pagerank.png?raw=true"><img src="figures/query_pagerank.png" width="700" alt="TuGraph 中 PageRank 前 10 名作者的编号、名次和得分"></a><br>
+  <sub>TuGraph 中 PageRank 前 10 名作者的编号、名次和得分</sub>
+</p>
 
 ### 排在前面的作者占了多少 PageRank？
 
@@ -323,11 +344,17 @@ WHERE a.embedding REGEXP '^([^,]+,){31}[^,]+$'
 RETURN '具有 32 维向量的作者数' AS item, count(a) AS authors;
 ```
 
-![作者总数与具有 32 维向量的作者数均为 23,133](figures/query_embeddings.png)
+<p align="center">
+  <a href="figures/query_embeddings.png?raw=true"><img src="figures/query_embeddings.png" width="520" alt="作者总数与具有 32 维向量的作者数均为 23,133"></a><br>
+  <sub>作者总数与具有 32 维向量的作者数均为 23,133</sub>
+</p>
 
 ### 训练损失
 
-![图4 Node2Vec 训练损失](figures/node2vec_loss.png)
+<p align="center">
+  <a href="figures/node2vec_loss.png?raw=true"><img src="figures/node2vec_loss.png" width="680" alt="图4 Node2Vec 训练损失"></a><br>
+  <sub>图4 Node2Vec 训练损失</sub>
+</p>
 
 基线的平均二分类损失从第 1 轮的 0.678391 降至第 5 轮的 0.095732。每轮损失按该轮全部正负样本取平均。
 
@@ -376,7 +403,10 @@ RETURN '具有 32 维向量的作者数' AS item, count(a) AS authors;
 每位作者都有一份十人名单，列出 Node2Vec 找到的、与这位作者向量最相似的十个人。
 下图按每位作者已有的合作者人数分为四组。蓝柱表示**十人名单里有多少是合作者**，橙柱表示**已有合作者中有多少进了前十**。每组先把各位作者相应的人数加起来，再计算这两个比例。
 
-![不同合作人数下，前十名单中的合作者占比与已有合作关系覆盖率](figures/neighborhood_by_degree.png)
+<p align="center">
+  <a href="figures/neighborhood_by_degree.png?raw=true"><img src="figures/neighborhood_by_degree.png" width="650" alt="不同合作人数下，前十名单中的合作者占比与已有合作关系覆盖率"></a><br>
+  <sub>不同合作人数下，前十名单中的合作者占比与已有合作关系覆盖率</sub>
+</p>
 
 在只有 1–2 位合作者的一组（5,582 人），合作者占名单名额的 14.6%，这已经覆盖了他们已有合作者的 92.7%。在至少有 11 位合作者的一组（5,028 人），合作者占名单名额的 76.5%，却只覆盖了他们已有合作者的 35.1%。随着合作者人数增加，名单里已有合作者的比例上升。与此同时，每份名单都只有十个名额，能覆盖的合作者比例随之下降。
 
@@ -433,7 +463,10 @@ RETURN b.author_id AS collaborator
 ORDER BY b.author_id;
 ```
 
-![作者 68456 的向量近邻中有过直接合作的作者编号](figures/query_direct_neighbors.png)
+<p align="center">
+  <a href="figures/query_direct_neighbors.png?raw=true"><img src="figures/query_direct_neighbors.png" width="380" alt="作者 68456 的向量近邻中有过直接合作的作者编号"></a><br>
+  <sub>作者 68456 的向量近邻中有过直接合作的作者编号</sub>
+</p>
 
 ## 8 测试结果
 

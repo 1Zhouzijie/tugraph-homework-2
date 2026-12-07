@@ -28,6 +28,17 @@ REFERENCES = [
     ("Node2Vec 项目与原论文入口", "https://snap.stanford.edu/node2vec/"),
     ("TuGraph 4.5.0 REST 接口", "https://tugraph-db.readthedocs.io/en/v4.5.0/7.client-tools/9.restful-api-legacy.html"),
 ]
+# Display widths for the README. Wide plots use 680 px by default.
+FIGURE_WIDTHS = {
+    "coauthor_schema_300.png": 190,
+    "query_coauthor_graph.png": 400,
+    "query_edge_count.png": 340,
+    "pagerank_top20.png": 660,
+    "query_pagerank.png": 700,
+    "query_embeddings.png": 520,
+    "neighborhood_by_degree.png": 650,
+    "query_direct_neighbors.png": 380,
+}
 KEY_LABELS = {
     "name": "名称", "version": "版本", "python": "Python",
     "python_version": "Python", "numpy": "NumPy", "numpy_version": "NumPy",
@@ -852,7 +863,15 @@ def markdown_text(blocks):
         elif kind=="table":
             out.append(table_markdown(b))
         elif kind=="image":
-            out += ["!["+b["caption"]+"]("+b["relative_path"]+")"]
+            path = escape(b["relative_path"], quote=True)
+            caption = escape(b["caption"], quote=True)
+            width = FIGURE_WIDTHS.get(Path(b["relative_path"]).name, 680)
+            out.append("\n".join([
+                '<p align="center">',
+                f'  <a href="{path}?raw=true"><img src="{path}" width="{width}" alt="{caption}"></a><br>',
+                f'  <sub>{caption}</sub>',
+                '</p>',
+            ]))
         elif kind=="chart":
             raise ValueError("缺少正式图表，请先执行 python3 run.py experiment")
         else:
