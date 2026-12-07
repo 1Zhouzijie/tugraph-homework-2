@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="396" viewBox="0 0 960 396" role="img" aria-labelledby="title">
+  <title id="title">PageRank 排名前 20 的作者</title>
+  <style>
+    rect { fill: #ffffff } text { fill: #24292f; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }
+    line { stroke: #343a40 }
+    @media (prefers-color-scheme: dark) { rect { fill: #0d1117 } text { fill: #e6edf3 } line { stroke: #bbc2c9 } }
+  </style>
+  <rect width="100%" height="100%"/>
+  <g font-size="18">
+  <text x="14.00" y="28.17" text-anchor="start" font-weight="600">排名</text>
+  <text x="194.05" y="28.17" text-anchor="end" font-weight="600">作者编号</text>
+  <text x="298.08" y="28.17" text-anchor="end" font-weight="600">合作度</text>
+  <text x="466.00" y="28.17" text-anchor="end" font-weight="600">PageRank</text>
+  <text x="494.00" y="28.17" text-anchor="start" font-weight="600">排名</text>
+  <text x="674.05" y="28.17" text-anchor="end" font-weight="600">作者编号</text>
+  <text x="778.08" y="28.17" text-anchor="end" font-weight="600">合作度</text>
+  <text x="946.00" y="28.17" text-anchor="end" font-weight="600">PageRank</text>
+  <text x="14.00" y="65.77" text-anchor="start" font-weight="600">1</text>
+  <text x="194.05" y="65.77" text-anchor="end">73647</text>
+  <text x="298.08" y="65.77" text-anchor="end">279</text>
+  <text x="466.00" y="65.77" text-anchor="end">0.001102399</text>
+  <text x="494.00" y="65.77" text-anchor="start" font-weight="600">11</text>
+  <text x="674.05" y="65.77" text-anchor="end">22987</text>
+  <text x="778.08" y="65.77" text-anchor="end">182</text>
+  <text x="946.00" y="65.77" text-anchor="end">0.000474173</text>
+  <text x="14.00" y="100.87" text-anchor="start" font-weight="600">2</text>
+  <text x="194.05" y="100.87" text-anchor="end">52658</text>
+  <text x="298.08" y="100.87" text-anchor="end">252</text>
+  <text x="466.00" y="100.87" text-anchor="end">0.000796335</text>
+  <text x="494.00" y="100.87" text-anchor="start" font-weight="600">12</text>
+  <text x="674.05" y="100.87" text-anchor="end">84209</text>
+  <text x="778.08" y="100.87" text-anchor="end">98</text>
+  <text x="946.00" y="100.87" text-anchor="end">0.000472357</text>
+  <text x="14.00" y="135.97" text-anchor="start" font-weight="600">3</text>
+  <text x="194.05" y="135.97" text-anchor="end">78667</text>
+  <text x="298.08" y="135.97" text-anchor="end">201</text>
+  <text x="466.00" y="135.97" text-anchor="end">0.000599630</text>
+  <text x="494.00" y="135.97" text-anchor="start" font-weight="600">13</text>
+  <text x="674.05" y="135.97" text-anchor="end">97788</text>
+  <text x="778.08" y="135.97" text-anchor="end">158</text>
+  <text x="946.00" y="135.97" text-anchor="end">0.000467748</text>
+  <text x="14.00" y="171.07" text-anchor="start" font-weight="600">4</text>
+  <text x="194.05" y="171.07" text-anchor="end">101425</text>
+  <text x="298.08" y="171.07" text-anchor="end">165</text>
+  <text x="466.00" y="171.07" text-anchor="end">0.000569417</text>
+  <text x="494.00" y="171.07" text-anchor="start" font-weight="600">14</text>
+  <text x="674.05" y="171.07" text-anchor="end">9991</text>
+  <text x="778.08" y="171.07" text-anchor="end">88</text>
+  <text x="946.00" y="171.07" text-anchor="end">0.000447344</text>
+  <text x="14.00" y="206.17" text-anchor="start" font-weight="600">5</text>
+  <text x="194.05" y="206.17" text-anchor="end">91392</text>
+  <text x="298.08" y="206.17" text-anchor="end">124</text>
+  <text x="466.00" y="206.17" text-anchor="end">0.000557726</text>
+  <text x="494.00" y="206.17" text-anchor="start" font-weight="600">15</text>
+  <text x="674.05" y="206.17" text-anchor="end">101191</text>
+  <text x="778.08" y="206.17" text-anchor="end">102</text>
+  <text x="946.00" y="206.17" text-anchor="end">0.000443755</text>
+  <text x="14.00" y="241.27" text-anchor="start" font-weight="600">6</text>
+  <text x="194.05" y="241.27" text-anchor="end">46269</text>
+  <text x="298.08" y="241.27" text-anchor="end">142</text>
+  <text x="466.00" y="241.27" text-anchor="end">0.000513017</text>
+  <text x="494.00" y="241.27" text-anchor="start" font-weight="600">16</text>
+  <text x="674.05" y="241.27" text-anchor="end">45942</text>
+  <text x="778.08" y="241.27" text-anchor="end">138</text>
+  <text x="946.00" y="241.27" text-anchor="end">0.000439050</text>
+  <text x="14.00" y="276.37" text-anchor="start" font-weight="600">7</text>
+  <text x="194.05" y="276.37" text-anchor="end">101355</text>
+  <text x="298.08" y="276.37" text-anchor="end">124</text>
+  <text x="466.00" y="276.37" text-anchor="end">0.000510559</text>
+  <text x="494.00" y="276.37" text-anchor="start" font-weight="600">17</text>
+  <text x="674.05" y="276.37" text-anchor="end">15439</text>
+  <text x="778.08" y="276.37" text-anchor="end">148</text>
+  <text x="946.00" y="276.37" text-anchor="end">0.000429542</text>
+  <text x="14.00" y="311.47" text-anchor="start" font-weight="600">8</text>
+  <text x="194.05" y="311.47" text-anchor="end">22757</text>
+  <text x="298.08" y="311.47" text-anchor="end">125</text>
+  <text x="466.00" y="311.47" text-anchor="end">0.000509750</text>
+  <text x="494.00" y="311.47" text-anchor="start" font-weight="600">18</text>
+  <text x="674.05" y="311.47" text-anchor="end">26075</text>
+  <text x="778.08" y="311.47" text-anchor="end">101</text>
+  <text x="946.00" y="311.47" text-anchor="end">0.000422919</text>
+  <text x="14.00" y="346.57" text-anchor="start" font-weight="600">9</text>
+  <text x="194.05" y="346.57" text-anchor="end">97632</text>
+  <text x="298.08" y="346.57" text-anchor="end">190</text>
+  <text x="466.00" y="346.57" text-anchor="end">0.000504319</text>
+  <text x="494.00" y="346.57" text-anchor="start" font-weight="600">19</text>
+  <text x="674.05" y="346.57" text-anchor="end">56672</text>
+  <text x="778.08" y="346.57" text-anchor="end">92</text>
+  <text x="946.00" y="346.57" text-anchor="end">0.000400534</text>
+  <text x="14.00" y="381.67" text-anchor="start" font-weight="600">10</text>
+  <text x="194.05" y="381.67" text-anchor="end">46016</text>
+  <text x="298.08" y="381.67" text-anchor="end">131</text>
+  <text x="466.00" y="381.67" text-anchor="end">0.000478125</text>
+  <text x="494.00" y="381.67" text-anchor="start" font-weight="600">20</text>
+  <text x="674.05" y="381.67" text-anchor="end">8536</text>
+  <text x="778.08" y="381.67" text-anchor="end">94</text>
+  <text x="946.00" y="381.67" text-anchor="end">0.000395662</text>
+  </g>
+  <line x1="0" x2="960" y1="2.00" y2="2.00" stroke-width="2"/>
+  <line x1="0" x2="960" y1="42.10" y2="42.10" stroke-width="1"/>
+  <line x1="0" x2="960" y1="394.00" y2="394.00" stroke-width="2"/>
+</svg>

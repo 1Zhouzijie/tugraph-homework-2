@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="267" viewBox="0 0 380 267" role="img" aria-labelledby="title">
+  <title id="title">数据与校验</title>
+  <style>
+    rect { fill: #ffffff } text { fill: #24292f; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }
+    line { stroke: #343a40 }
+    @media (prefers-color-scheme: dark) { rect { fill: #0d1117 } text { fill: #e6edf3 } line { stroke: #bbc2c9 } }
+  </style>
+  <rect width="100%" height="100%"/>
+  <g font-size="16">
+  <text x="7.00" y="26.04" text-anchor="start" font-weight="600">数据与校验</text>
+  <text x="101.00" y="26.04" text-anchor="start" font-weight="600">内容</text>
+  <text x="7.00" y="60.74" text-anchor="start">实验汇总</text>
+  <text x="101.00" y="60.74" text-anchor="start">实验参数与统计结果</text>
+  <text x="7.00" y="92.94" text-anchor="start">清洗记录</text>
+  <text x="101.00" y="92.94" text-anchor="start">清洗统计与原始文件 SHA-256</text>
+  <text x="7.00" y="125.14" text-anchor="start">图结构校验</text>
+  <text x="101.00" y="125.14" text-anchor="start">导入后的拓扑完整性</text>
+  <text x="7.00" y="157.34" text-anchor="start">图快照</text>
+  <text x="101.00" y="157.34" text-anchor="start">通过 REST 读取的全部节点和边</text>
+  <text x="7.00" y="189.54" text-anchor="start">导入日志</text>
+  <text x="101.00" y="189.54" text-anchor="start">建模、导入与查询记录</text>
+  <text x="7.00" y="221.74" text-anchor="start">回写日志</text>
+  <text x="101.00" y="221.74" text-anchor="start">结果回写与查询记录</text>
+  <text x="7.00" y="253.94" text-anchor="start">回写校验</text>
+  <text x="101.00" y="253.94" text-anchor="start">全部作者的分数、排名和向量核对结果</text>
+  </g>
+  <line x1="0" x2="380" y1="2.00" y2="2.00" stroke-width="2"/>
+  <line x1="0" x2="380" y1="39.20" y2="39.20" stroke-width="1"/>
+  <line x1="0" x2="380" y1="265.00" y2="265.00" stroke-width="2"/>
+</svg>

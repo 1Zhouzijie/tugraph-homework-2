@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="150" viewBox="0 0 960 150" role="img" aria-labelledby="title">
+  <title id="title">不同 q 值下的前十名单与基线重合率</title>
+  <style>
+    rect { fill: #ffffff } text { fill: #24292f; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }
+    line { stroke: #343a40 }
+    @media (prefers-color-scheme: dark) { rect { fill: #0d1117 } text { fill: #e6edf3 } line { stroke: #bbc2c9 } }
+  </style>
+  <rect width="100%" height="100%"/>
+  <g font-size="18">
+  <text x="14.00" y="28.17" text-anchor="start" font-weight="600">q</text>
+  <text x="607.28" y="28.17" text-anchor="end" font-weight="600">前十中已有合作的比例</text>
+  <text x="946.00" y="28.17" text-anchor="end" font-weight="600">与 q=1 的重合率</text>
+  <text x="14.00" y="65.77" text-anchor="start">1</text>
+  <text x="607.28" y="65.77" text-anchor="end">52.33%</text>
+  <text x="946.00" y="65.77" text-anchor="end">100.00%</text>
+  <text x="14.00" y="100.87" text-anchor="start">0.5</text>
+  <text x="607.28" y="100.87" text-anchor="end">50.00%</text>
+  <text x="946.00" y="100.87" text-anchor="end">74.33%</text>
+  <text x="14.00" y="135.97" text-anchor="start">2</text>
+  <text x="607.28" y="135.97" text-anchor="end">52.00%</text>
+  <text x="946.00" y="135.97" text-anchor="end">73.67%</text>
+  </g>
+  <line x1="0" x2="960" y1="2.00" y2="2.00" stroke-width="2"/>
+  <line x1="0" x2="960" y1="42.10" y2="42.10" stroke-width="1"/>
+  <line x1="0" x2="960" y1="148.00" y2="148.00" stroke-width="2"/>
+</svg>

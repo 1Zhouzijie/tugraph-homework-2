@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="150" viewBox="0 0 960 150" role="img" aria-labelledby="title">
+  <title id="title">相似度前十的作者与查询作者之间的合作距离</title>
+  <style>
+    rect { fill: #ffffff } text { fill: #24292f; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }
+    line { stroke: #343a40 }
+    @media (prefers-color-scheme: dark) { rect { fill: #0d1117 } text { fill: #e6edf3 } line { stroke: #bbc2c9 } }
+  </style>
+  <rect width="100%" height="100%"/>
+  <g font-size="18">
+  <text x="14.00" y="28.17" text-anchor="start" font-weight="600">作者关系</text>
+  <text x="632.00" y="28.17" text-anchor="end" font-weight="600">前十记录数（占比）</text>
+  <text x="946.00" y="28.17" text-anchor="end" font-weight="600">随机期望占比</text>
+  <text x="14.00" y="65.77" text-anchor="start">直接合作</text>
+  <text x="632.00" y="65.77" text-anchor="end">97,537 (42.16%)</text>
+  <text x="946.00" y="65.77" text-anchor="end">0.035%</text>
+  <text x="14.00" y="100.87" text-anchor="start">相隔两步</text>
+  <text x="632.00" y="100.87" text-anchor="end">93,096 (40.24%)</text>
+  <text x="946.00" y="100.87" text-anchor="end">0.402%</text>
+  <text x="14.00" y="135.97" text-anchor="start">其余作者</text>
+  <text x="632.00" y="135.97" text-anchor="end">40,697 (17.59%)</text>
+  <text x="946.00" y="135.97" text-anchor="end">99.563%</text>
+  </g>
+  <line x1="0" x2="960" y1="2.00" y2="2.00" stroke-width="2"/>
+  <line x1="0" x2="960" y1="42.10" y2="42.10" stroke-width="1"/>
+  <line x1="0" x2="960" y1="148.00" y2="148.00" stroke-width="2"/>
+</svg>

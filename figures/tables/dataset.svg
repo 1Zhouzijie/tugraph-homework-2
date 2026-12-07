@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="255" viewBox="0 0 960 255" role="img" aria-labelledby="title">
+  <title id="title">原始数据、清洗和入库后的图规模</title>
+  <style>
+    rect { fill: #ffffff } text { fill: #24292f; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }
+    line { stroke: #343a40 }
+    @media (prefers-color-scheme: dark) { rect { fill: #0d1117 } text { fill: #e6edf3 } line { stroke: #bbc2c9 } }
+  </style>
+  <rect width="100%" height="100%"/>
+  <g font-size="18">
+  <text x="14.00" y="28.17" text-anchor="start" font-weight="600">阶段</text>
+  <text x="297.58" y="28.17" text-anchor="start" font-weight="600">统计项</text>
+  <text x="946.00" y="28.17" text-anchor="end" font-weight="600">数量</text>
+  <text x="14.00" y="65.77" text-anchor="start">原始数据</text>
+  <text x="297.58" y="65.77" text-anchor="start">数据行（不含注释）</text>
+  <text x="946.00" y="65.77" text-anchor="end">186,936</text>
+  <text x="14.00" y="100.87" text-anchor="start">原始数据</text>
+  <text x="297.58" y="100.87" text-anchor="start">作者节点</text>
+  <text x="946.00" y="100.87" text-anchor="end">23,133</text>
+  <text x="14.00" y="135.97" text-anchor="start">原始数据</text>
+  <text x="297.58" y="135.97" text-anchor="start">无向节点对（含自环）</text>
+  <text x="946.00" y="135.97" text-anchor="end">93,497</text>
+  <text x="14.00" y="171.07" text-anchor="start">清洗</text>
+  <text x="297.58" y="171.07" text-anchor="start">移除的自环</text>
+  <text x="946.00" y="171.07" text-anchor="end">58</text>
+  <text x="14.00" y="206.17" text-anchor="start">清洗</text>
+  <text x="297.58" y="206.17" text-anchor="start">无向合作边</text>
+  <text x="946.00" y="206.17" text-anchor="end">93,439</text>
+  <text x="14.00" y="241.27" text-anchor="start">入库</text>
+  <text x="297.58" y="241.27" text-anchor="start">有向存储边</text>
+  <text x="946.00" y="241.27" text-anchor="end">186,878</text>
+  </g>
+  <line x1="0" x2="960" y1="2.00" y2="2.00" stroke-width="2"/>
+  <line x1="0" x2="960" y1="42.10" y2="42.10" stroke-width="1"/>
+  <line x1="0" x2="960" y1="253.00" y2="253.00" stroke-width="2"/>
+</svg>

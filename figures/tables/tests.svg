@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="185" viewBox="0 0 960 185" role="img" aria-labelledby="title">
+  <title id="title">各类测试的用例数与检查内容</title>
+  <style>
+    rect { fill: #ffffff } text { fill: #24292f; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }
+    line { stroke: #343a40 }
+    @media (prefers-color-scheme: dark) { rect { fill: #0d1117 } text { fill: #e6edf3 } line { stroke: #bbc2c9 } }
+  </style>
+  <rect width="100%" height="100%"/>
+  <g font-size="18">
+  <text x="14.00" y="28.17" text-anchor="start" font-weight="600">测试对象</text>
+  <text x="397.16" y="28.17" text-anchor="end" font-weight="600">用例</text>
+  <text x="425.16" y="28.17" text-anchor="start" font-weight="600">检查内容</text>
+  <text x="14.00" y="65.77" text-anchor="start">PageRank</text>
+  <text x="397.16" y="65.77" text-anchor="end">4</text>
+  <text x="425.16" y="65.77" text-anchor="start">对称图分数、孤立节点、停止条件、参数范围</text>
+  <text x="14.00" y="100.87" text-anchor="start">Node2Vec 与 SGNS</text>
+  <text x="397.16" y="100.87" text-anchor="end">7</text>
+  <text x="425.16" y="100.87" text-anchor="start">游走、负采样、向量更新、训练覆盖率、固定种子复现</text>
+  <text x="14.00" y="135.97" text-anchor="start">余弦相似度</text>
+  <text x="397.16" y="135.97" text-anchor="end">2</text>
+  <text x="425.16" y="135.97" text-anchor="start">近邻得分与排序、排除自身和零向量、同分排序</text>
+  <text x="14.00" y="171.07" text-anchor="start">图结构与回读</text>
+  <text x="397.16" y="171.07" text-anchor="end">7</text>
+  <text x="425.16" y="171.07" text-anchor="start">边的完整性、目标子图、作者编号映射、分页与异常数据</text>
+  </g>
+  <line x1="0" x2="960" y1="2.00" y2="2.00" stroke-width="2"/>
+  <line x1="0" x2="960" y1="42.10" y2="42.10" stroke-width="1"/>
+  <line x1="0" x2="960" y1="183.00" y2="183.00" stroke-width="2"/>
+</svg>

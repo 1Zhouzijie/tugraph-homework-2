@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="220" viewBox="0 0 960 220" role="img" aria-labelledby="title">
+  <title id="title">PageRank 迭代与收敛结果</title>
+  <style>
+    rect { fill: #ffffff } text { fill: #24292f; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }
+    line { stroke: #343a40 }
+    @media (prefers-color-scheme: dark) { rect { fill: #0d1117 } text { fill: #e6edf3 } line { stroke: #bbc2c9 } }
+  </style>
+  <rect width="100%" height="100%"/>
+  <g font-size="18">
+  <text x="14.00" y="28.17" text-anchor="start" font-weight="600">阶段</text>
+  <text x="284.14" y="28.17" text-anchor="start" font-weight="600">指标</text>
+  <text x="946.00" y="28.17" text-anchor="end" font-weight="600">结果</text>
+  <text x="14.00" y="65.77" text-anchor="start">迭代</text>
+  <text x="284.14" y="65.77" text-anchor="start">迭代轮数</text>
+  <text x="946.00" y="65.77" text-anchor="end">80</text>
+  <text x="14.00" y="100.87" text-anchor="start">迭代</text>
+  <text x="284.14" y="100.87" text-anchor="start">已达到收敛条件</text>
+  <text x="946.00" y="100.87" text-anchor="end">是</text>
+  <text x="14.00" y="135.97" text-anchor="start">收敛</text>
+  <text x="284.14" y="135.97" text-anchor="start">最终 L1 差</text>
+  <text x="946.00" y="135.97" text-anchor="end">8.981e-09</text>
+  <text x="14.00" y="171.07" text-anchor="start">收敛</text>
+  <text x="284.14" y="171.07" text-anchor="start">分数总和</text>
+  <text x="946.00" y="171.07" text-anchor="end">1</text>
+  <text x="14.00" y="206.17" text-anchor="start">运行</text>
+  <text x="284.14" y="206.17" text-anchor="start">耗时（秒）</text>
+  <text x="946.00" y="206.17" text-anchor="end">0.092812</text>
+  </g>
+  <line x1="0" x2="960" y1="2.00" y2="2.00" stroke-width="2"/>
+  <line x1="0" x2="960" y1="42.10" y2="42.10" stroke-width="1"/>
+  <line x1="0" x2="960" y1="218.00" y2="218.00" stroke-width="2"/>
+</svg>

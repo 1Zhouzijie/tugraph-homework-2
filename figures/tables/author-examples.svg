@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="150" viewBox="0 0 960 150" role="img" aria-labelledby="title">
+  <title id="title">三位作者的合作人数与向量近邻</title>
+  <style>
+    rect { fill: #ffffff } text { fill: #24292f; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }
+    line { stroke: #343a40 }
+    @media (prefers-color-scheme: dark) { rect { fill: #0d1117 } text { fill: #e6edf3 } line { stroke: #bbc2c9 } }
+  </style>
+  <rect width="100%" height="100%"/>
+  <g font-size="18">
+  <text x="14.00" y="28.17" text-anchor="start" font-weight="600">作者</text>
+  <text x="396.79" y="28.17" text-anchor="end" font-weight="600">合作者总数</text>
+  <text x="637.29" y="28.17" text-anchor="end" font-weight="600">前十中合作者</text>
+  <text x="946.00" y="28.17" text-anchor="end" font-weight="600">最相似作者</text>
+  <text x="14.00" y="65.77" text-anchor="start">73647</text>
+  <text x="396.79" y="65.77" text-anchor="end">279</text>
+  <text x="637.29" y="65.77" text-anchor="end">10</text>
+  <text x="946.00" y="65.77" text-anchor="end">18080（0.926489）</text>
+  <text x="14.00" y="100.87" text-anchor="start">53880</text>
+  <text x="396.79" y="100.87" text-anchor="end">77</text>
+  <text x="637.29" y="100.87" text-anchor="end">10</text>
+  <text x="946.00" y="100.87" text-anchor="end">57626（0.863534）</text>
+  <text x="14.00" y="135.97" text-anchor="start">68456</text>
+  <text x="396.79" y="135.97" text-anchor="end">7</text>
+  <text x="637.29" y="135.97" text-anchor="end">4</text>
+  <text x="946.00" y="135.97" text-anchor="end">61800（0.950133）</text>
+  </g>
+  <line x1="0" x2="960" y1="2.00" y2="2.00" stroke-width="2"/>
+  <line x1="0" x2="960" y1="42.10" y2="42.10" stroke-width="1"/>
+  <line x1="0" x2="960" y1="148.00" y2="148.00" stroke-width="2"/>
+</svg>

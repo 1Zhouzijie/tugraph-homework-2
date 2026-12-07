@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="185" viewBox="0 0 960 185" role="img" aria-labelledby="title">
+  <title id="title">本地软件版本与 TuGraph 运行环境</title>
+  <style>
+    rect { fill: #ffffff } text { fill: #24292f; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }
+    line { stroke: #343a40 }
+    @media (prefers-color-scheme: dark) { rect { fill: #0d1117 } text { fill: #e6edf3 } line { stroke: #bbc2c9 } }
+  </style>
+  <rect width="100%" height="100%"/>
+  <g font-size="18">
+  <text x="14.00" y="28.17" text-anchor="start" font-weight="600">本地软件与版本</text>
+  <text x="376.37" y="28.17" text-anchor="start" font-weight="600">运行环境</text>
+  <text x="14.00" y="65.77" text-anchor="start">Python 3.9.6</text>
+  <text x="376.37" y="65.77" text-anchor="start">TuGraph 版本 · 4.5.0</text>
+  <text x="14.00" y="100.87" text-anchor="start">NumPy 2.0.2</text>
+  <text x="376.37" y="100.87" text-anchor="start">容器 · tugraph-hw1</text>
+  <text x="14.00" y="135.97" text-anchor="start">requests 2.32.5</text>
+  <text x="376.37" y="135.97" text-anchor="start">容器架构 · x86_64</text>
+  <text x="14.00" y="171.07" text-anchor="start">Matplotlib 3.9.4</text>
+  <text x="376.37" y="171.07" text-anchor="start">执行路径 · Local Python + TuGraph REST</text>
+  </g>
+  <line x1="0" x2="960" y1="2.00" y2="2.00" stroke-width="2"/>
+  <line x1="0" x2="960" y1="42.10" y2="42.10" stroke-width="1"/>
+  <line x1="0" x2="960" y1="183.00" y2="183.00" stroke-width="2"/>
+</svg>

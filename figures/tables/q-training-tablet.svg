@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="144" viewBox="0 0 620 144" role="img" aria-labelledby="title">
+  <title id="title">不同 q 值下的耗时、损失和训练覆盖率</title>
+  <style>
+    rect { fill: #ffffff } text { fill: #24292f; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }
+    line { stroke: #343a40 }
+    @media (prefers-color-scheme: dark) { rect { fill: #0d1117 } text { fill: #e6edf3 } line { stroke: #bbc2c9 } }
+  </style>
+  <rect width="100%" height="100%"/>
+  <g font-size="17">
+  <text x="10.00" y="27.11" text-anchor="start" font-weight="600">q</text>
+  <text x="282.49" y="27.11" text-anchor="end" font-weight="600">耗时（秒）</text>
+  <text x="448.97" y="27.11" text-anchor="end" font-weight="600">最终损失</text>
+  <text x="610.00" y="27.11" text-anchor="end" font-weight="600">覆盖率</text>
+  <text x="10.00" y="63.25" text-anchor="start">1</text>
+  <text x="282.49" y="63.25" text-anchor="end">214.58</text>
+  <text x="448.97" y="63.25" text-anchor="end">0.095732</text>
+  <text x="610.00" y="63.25" text-anchor="end">100.00%</text>
+  <text x="10.00" y="96.91" text-anchor="start">0.5</text>
+  <text x="282.49" y="96.91" text-anchor="end">223.60</text>
+  <text x="448.97" y="96.91" text-anchor="end">0.100307</text>
+  <text x="610.00" y="96.91" text-anchor="end">100.00%</text>
+  <text x="10.00" y="130.55" text-anchor="start">2</text>
+  <text x="282.49" y="130.55" text-anchor="end">221.27</text>
+  <text x="448.97" y="130.55" text-anchor="end">0.088004</text>
+  <text x="610.00" y="130.55" text-anchor="end">100.00%</text>
+  </g>
+  <line x1="0" x2="620" y1="2.00" y2="2.00" stroke-width="2"/>
+  <line x1="0" x2="620" y1="40.65" y2="40.65" stroke-width="1"/>
+  <line x1="0" x2="620" y1="142.00" y2="142.00" stroke-width="2"/>
+</svg>

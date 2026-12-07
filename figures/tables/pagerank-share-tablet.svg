@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="178" viewBox="0 0 620 178" role="img" aria-labelledby="title">
+  <title id="title">排名靠前的作者及其 PageRank 分数占比</title>
+  <style>
+    rect { fill: #ffffff } text { fill: #24292f; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }
+    line { stroke: #343a40 }
+    @media (prefers-color-scheme: dark) { rect { fill: #0d1117 } text { fill: #e6edf3 } line { stroke: #bbc2c9 } }
+  </style>
+  <rect width="100%" height="100%"/>
+  <g font-size="17">
+  <text x="10.00" y="27.11" text-anchor="start" font-weight="600">范围</text>
+  <text x="294.81" y="27.11" text-anchor="end" font-weight="600">人数</text>
+  <text x="452.41" y="27.11" text-anchor="end" font-weight="600">人数占比</text>
+  <text x="610.00" y="27.11" text-anchor="end" font-weight="600">分数占比</text>
+  <text x="10.00" y="63.25" text-anchor="start">前 20 名</text>
+  <text x="294.81" y="63.25" text-anchor="end">20</text>
+  <text x="452.41" y="63.25" text-anchor="end">0.09%</text>
+  <text x="610.00" y="63.25" text-anchor="end">1.05%</text>
+  <text x="10.00" y="96.91" text-anchor="start">前 100 名</text>
+  <text x="294.81" y="96.91" text-anchor="end">100</text>
+  <text x="452.41" y="96.91" text-anchor="end">0.43%</text>
+  <text x="610.00" y="96.91" text-anchor="end">3.46%</text>
+  <text x="10.00" y="130.55" text-anchor="start">前 1%</text>
+  <text x="294.81" y="130.55" text-anchor="end">232</text>
+  <text x="452.41" y="130.55" text-anchor="end">1.00%</text>
+  <text x="610.00" y="130.55" text-anchor="end">6.33%</text>
+  <text x="10.00" y="164.20" text-anchor="start">前 10%</text>
+  <text x="294.81" y="164.20" text-anchor="end">2,314</text>
+  <text x="452.41" y="164.20" text-anchor="end">10.00%</text>
+  <text x="610.00" y="164.20" text-anchor="end">29.42%</text>
+  </g>
+  <line x1="0" x2="620" y1="2.00" y2="2.00" stroke-width="2"/>
+  <line x1="0" x2="620" y1="40.65" y2="40.65" stroke-width="1"/>
+  <line x1="0" x2="620" y1="176.00" y2="176.00" stroke-width="2"/>
+</svg>

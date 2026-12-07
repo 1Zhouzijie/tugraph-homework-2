@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="380" viewBox="0 0 620 380" role="img" aria-labelledby="title">
+  <title id="title">结果与日志</title>
+  <style>
+    rect { fill: #ffffff } text { fill: #24292f; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums }
+    line { stroke: #343a40 }
+    @media (prefers-color-scheme: dark) { rect { fill: #0d1117 } text { fill: #e6edf3 } line { stroke: #bbc2c9 } }
+  </style>
+  <rect width="100%" height="100%"/>
+  <g font-size="17">
+  <text x="10.00" y="27.11" text-anchor="start" font-weight="600">结果与日志</text>
+  <text x="226.50" y="27.11" text-anchor="start" font-weight="600">内容</text>
+  <text x="10.00" y="63.25" text-anchor="start">作者排名</text>
+  <text x="226.50" y="63.25" text-anchor="start">全部作者的 PageRank 分数与排名</text>
+  <text x="10.00" y="96.91" text-anchor="start">分数分解</text>
+  <text x="226.50" y="96.91" text-anchor="start">排名重合人数与分数来源</text>
+  <text x="10.00" y="130.55" text-anchor="start">连通性结果</text>
+  <text x="226.50" y="130.55" text-anchor="start">三种名单的联系人数与连通分量变化</text>
+  <text x="10.00" y="164.20" text-anchor="start">作者向量</text>
+  <text x="226.50" y="164.20" text-anchor="start">q=1 基线的完整节点向量</text>
+  <text x="10.00" y="197.85" text-anchor="start">作者编号</text>
+  <text x="226.50" y="197.85" text-anchor="start">向量行号与原始作者编号的对应关系</text>
+  <text x="10.00" y="231.50" text-anchor="start">示例近邻</text>
+  <text x="226.50" y="231.50" text-anchor="start">三位作者各自的前十近邻</text>
+  <text x="10.00" y="265.15" text-anchor="start">全网近邻</text>
+  <text x="226.50" y="265.15" text-anchor="start">各类近邻的数量与随机参照</text>
+  <text x="10.00" y="298.80" text-anchor="start">隐藏边结果</text>
+  <text x="226.50" y="298.80" text-anchor="start">测试边划分、样本量与评分</text>
+  <text x="10.00" y="332.45" text-anchor="start">训练日志</text>
+  <text x="226.50" y="332.45" text-anchor="start">采样与训练过程</text>
+  <text x="10.00" y="366.10" text-anchor="start">测试日志</text>
+  <text x="226.50" y="366.10" text-anchor="start">各项测试运行记录</text>
+  </g>
+  <line x1="0" x2="620" y1="2.00" y2="2.00" stroke-width="2"/>
+  <line x1="0" x2="620" y1="40.65" y2="40.65" stroke-width="1"/>
+  <line x1="0" x2="620" y1="378.00" y2="378.00" stroke-width="2"/>
+</svg>
